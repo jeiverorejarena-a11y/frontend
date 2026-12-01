@@ -76,24 +76,30 @@ export function LoginPage() {
 
   return (
     <main className="flex min-h-screen bg-unipaz-light">
-      <aside className="relative hidden w-2/5 flex-col justify-between overflow-hidden bg-gradient-to-br from-unipaz-dark via-unipaz-primary to-unipaz-intense p-12 text-white lg:flex">
-        <svg aria-hidden className="absolute -right-24 -top-24 h-96 w-96 text-white/5" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="48" fill="currentColor" />
-        </svg>
-        <svg aria-hidden className="absolute -bottom-28 -left-16 h-80 w-80 text-unipaz-accent/20" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="48" fill="currentColor" />
-        </svg>
+      <aside className="relative hidden w-2/5 flex-col justify-between overflow-hidden bg-unipaz-dark p-12 text-white lg:flex">
+        {/* Foto del campus (Biblioteca UNIPAZ): web/public/login-fondo.jpg */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-cover"
+          style={{ backgroundImage: "url('/login-fondo.jpg')", backgroundPosition: "center 60%" }}
+        />
+        {/* Velo azul: fuerte arriba (logo) y abajo (texto), suave al centro (foto). */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-b from-unipaz-dark/85 via-unipaz-dark/25 to-unipaz-dark/95"
+        />
         <div className="relative">
-          <Logo variante="blanco" className="h-28 w-auto" />
+          <Logo variante="blanco" className="h-28 w-auto drop-shadow-lg" />
         </div>
-        <div className="relative">
+        <div className="relative [text-shadow:0_1px_3px_rgba(0,0,0,0.5)]">
           <h1 className="text-3xl font-extrabold leading-tight">Repositorio Digital CDI UNIPAZ</h1>
-          <p className="mt-3 text-white/85">
+          <p className="mt-3 text-white/90">
             Carga de trabajos de grado al repositorio institucional. Acceso exclusivo para usuarios
             autorizados.
           </p>
+          <p className="mt-8 text-sm text-white/70">Instituto Universitario de la Paz · Barrancabermeja</p>
         </div>
-        <p className="relative text-sm text-white/60">Instituto Universitario de la Paz · Barrancabermeja</p>
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-unipaz-accent via-unipaz-primary to-unipaz-orange" />
       </aside>
 
       <div className="flex flex-1 items-center justify-center p-4">
