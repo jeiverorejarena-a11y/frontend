@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio Digital CDI UNIPAZ</title>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f2b5c;
+            --accent: #00875a;
+            --dark-blue: #091e42;
+            --light-bg: #f4f5f7;
+            --card-border: #0f2b5c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        /* Header Principal */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 50px;
+            background-color: #ffffff;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-unipaz {
+            height: 65px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-title {
+            border-left: 2px solid #ccc;
+            padding-left: 20px;
+        }
+
+        .logo-title h1 {
+            margin: 0;
+            font-size: 22px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .logo-title p {
+            margin: 0;
+            font-size: 13px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        /* Banner Hero con Imagen de Fondo */
+        .hero-banner {
+            background: linear-gradient(rgba(15, 43, 92, 0.75), rgba(9, 30, 66, 0.85)), 
+                        url('prueba.jpg') center/cover no-repeat;
+            padding: 60px 20px;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .hero-text {
+            max-width: 850px;
+            margin: 0 auto 30px auto;
+            font-size: 16px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            max-width: 750px;
+            margin: 0 auto 35px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .search-box input {
+            width: 80%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 15px 30px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .search-box button:hover {
+            background-color: #006644;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .stat-item h2 {
+            margin: 0;
+            font-size: 32px;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        .stat-item p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+
+        /* Barra de Navegación */
+        .nav-bar {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 0 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            padding: 16px 20px;
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links li a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-user {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        /* Categorías principales */
+        .categories-section {
+            max-width: 1150px;
+            margin: 45px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .card {
+            border: 2px solid var(--card-border);
+            border-radius: 10px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            background-color: #ffffff;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            background-color: #f8f9fa;
+        }
+
+        .card-icon {
+            font-size: 42px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333333;
+            margin: 0;
+        }
+
+        /* Últimas Publicaciones */
+        .latest-section {
+            max-width: 1150px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: var(--primary);
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .publication-item {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pub-thumb {
+            width: 110px;
+            height: 140px;
+            background-color: #e9ecef;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .pub-details .badge {
+            background-color: var(--accent);
+            color: white;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .pub-details h3 {
+            margin: 10px 0 6px 0;
+            font-size: 17px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .pub-details h3:hover {
+            text-decoration: underline;
+        }
+
+        .pub-details .author {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .pub-details .abstract {
+            font-size: 13.5px;
+            color: #444;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header con la imagen de static/images/logo.png -->
+    <header>
+        <div class="logo-container">
+            <img src="static/images/logo.png" alt="UNIPAZ Instituto Universitario de la Paz" class="logo-unipaz">
+            <div class="logo-title">
+                <h1>CDI UNIPAZ</h1>
+                <p>Centro de Información - Repositorio Digital</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Hero con Imagen de Fondo del Campus -->
+    <div class="hero-banner">
+        <p class="hero-text">
+            El Repositorio Digital del CDI UNIPAZ es un servicio libre y gratuito creado para depositar, consultar, preservar y maximizar la visibilidad de la producción académica, científica e institucional de nuestra comunidad universitaria.
+        </p>
+
+        <div class="search-box">
+            <input type="text" placeholder="Encierre el término de búsqueda entre comillas para mejorar los resultados">
+            <button><i class="fa fa-search"></i> Buscar</button>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <h2>1.245</h2>
+                <p>Objetos digitales depositados</p>
+            </div>
+            <div class="stat-item">
+                <h2>85.410</h2>
+                <p>Descargas acumuladas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="nav-bar">
+        <ul class="nav-links">
+            <li><a href="#">Cargar documentos</a></li>
+            <li><a href="#">Escuelas y Programas</a></li>
+            <li><a href="#">Consultar <i class="fa fa-caret-down"></i></a></li>
+            <li><a href="#">Estadísticas</a></li>
+            <li><a href="#">Preguntas frecuentes</a></li>
+            <li><a href="#"><i class="fa fa-chart-bar"></i></a></li>
+        </ul>
+        <div class="nav-user">
+            <a href="#" style="color:white; text-decoration:none;"><i class="fa fa-search"></i></a>
+            <a href="#" style="color:white; text-decoration:none;"><i class="fa fa-user-circle"></i> Iniciar sesión <i class="fa fa-caret-down"></i></a>
+        </div>
+    </nav>
+
+    <!-- Tarjetas de Categorías -->
+    <div class="categories-section">
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <p class="card-title">Tesis y disertaciones</p>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+            <p class="card-title">Trabajos de grado</p>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-microscope"></i></div>
+            <p class="card-title">Investigación y Creación</p>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-lock-open"></i></div>
+            <p class="card-title">REA</p>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+            <p class="card-title">Editorial</p>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-landmark"></i></div>
+            <p class="card-title">Memoria Institucional</p>
+        </div>
+    </div>
+
+    <!-- Sección Últimas Publicaciones -->
+    <div class="latest-section">
+        <h2 class="section-title">Últimas publicaciones</h2>
+
+        <div class="publication-item">
+            <div class="pub-thumb">Portada PDF</div>
+            <div class="pub-details">
+                <span class="badge">Ítem</span>
+                <h3>Evaluación de la calidad del agua en fuentes hídricas del Magdalena Medio</h3>
+                <div class="author">(2026-05-12) Rodríguez Pérez, Carlos; Gómez, María - Escuela de Ingeniería Ambiental y de Saneamiento</div>
+                <div class="abstract">
+                    Estudio de monitoreo ambiental y tratamiento de vertimientos en zonas aledañas a Barrancabermeja mediante indicadores biológicos y fisicoquímicos...
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

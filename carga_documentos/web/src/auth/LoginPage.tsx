@@ -1,91 +1,168 @@
-/** Pantalla de login + flujo de cambio de contraseña en primer ingreso. */
+/**
+ * Pantalla de acceso: login, cambio de contraseña en primer ingreso y
+ * recuperación de contraseña por correo. Sin auto-registro: los usuarios los
+ * crea el administrador del CDI.
+ */
 import { useState, type FormEvent } from "react";
 
-import { useAuth } from "./AuthContext";
+import { Logo } from "@/components/Logo";
+import { env } from "@/config/env";
+
+import { mensajeAuth, useAuth } from "./AuthContext";
+
+type Modo = "login" | "recuperar" | "codigo";
 
 export function LoginPage() {
-  const { signIn, completeNewPassword, newPasswordRequired } = useAuth();
+  const { signIn, completeNewPassword, newPasswordRequired, requestPasswordReset, confirmPasswordReset } =
+    useAuth();
+  const [modo, setModo] = useState<Modo>("login");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
+  async function run(accion: () => Promise<void>) {
     setError(null);
+    setAviso(null);
     setBusy(true);
     try {
-      if (newPasswordRequired) {
-        await completeNewPassword(newPassword);
-      } else {
-        await signIn(username, password);
-      }
+      await accion();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error de autenticación");
+      setError(mensajeAuth(err));
     } finally {
       setBusy(false);
     }
   }
 
+  function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (newPasswordRequired) {
+      void run(() => completeNewPassword(newPassword));
+    } else if (modo === "login") {
+      void run(() => signIn(username, password));
+    } else if (modo === "recuperar") {
+      void run(async () => {
+        await requestPasswordReset(username);
+        setModo("codigo");
+        setAviso("Te enviamos un código de verificación a tu correo.");
+      });
+    } else {
+      void run(async () => {
+        await confirmPasswordReset(username, code, newPassword);
+        setModo("login");
+        setPassword("");
+        setNewPassword("");
+        setCode("");
+        setAviso("Contraseña actualizada. Ya puedes iniciar sesión.");
+      });
+    }
+  }
+
+  const titulo = newPasswordRequired
+    ? "Define tu nueva contraseña"
+    : modo === "login"
+      ? "Iniciar sesión"
+      : "Recuperar contraseña";
+  const boton = newPasswordRequired
+    ? "Guardar contraseña"
+    : modo === "login"
+      ? "Iniciar sesión"
+      : modo === "recuperar"
+        ? "Enviar código"
+        : "Cambiar contraseña";
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-unipaz-light p-4">
-      <div className="w-full max-w-sm rounded-xl border border-unipaz-line bg-white p-8 shadow-sm">
-        <h1 className="text-xl font-bold text-unipaz-primary">CDI UNIPAZ</h1>
-        <p className="mb-6 text-sm font-semibold text-gray-600">Cargar documentos</p>
+    <main className="flex min-h-screen bg-unipaz-light">
+      <aside className="relative hidden w-2/5 flex-col justify-between overflow-hidden bg-gradient-to-br from-unipaz-dark via-unipaz-primary to-unipaz-intense p-12 text-white lg:flex">
+        <svg aria-hidden className="absolute -right-24 -top-24 h-96 w-96 text-white/5" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="48" fill="currentColor" />
+        </svg>
+        <svg aria-hidden className="absolute -bottom-28 -left-16 h-80 w-80 text-unipaz-accent/20" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="48" fill="currentColor" />
+        </svg>
+        <div className="relative">
+          <Logo variante="blanco" className="h-28 w-auto" />
+        </div>
+        <div className="relative">
+          <h1 className="text-3xl font-extrabold leading-tight">Repositorio Digital CDI UNIPAZ</h1>
+          <p className="mt-3 text-white/85">
+            Carga de trabajos de grado al repositorio institucional. Acceso exclusivo para usuarios
+            autorizados.
+          </p>
+        </div>
+        <p className="relative text-sm text-white/60">Instituto Universitario de la Paz · Barrancabermeja</p>
+      </aside>
 
-        <form onSubmit={onSubmit} className="space-y-4" noValidate>
-          {!newPasswordRequired ? (
-            <>
-              <Field
-                id="username"
-                label="Correo electrónico"
-                type="email"
-                autoComplete="username"
-                value={username}
-                onChange={setUsername}
-                autoFocus
-              />
-              <Field
-                id="password"
-                label="Contraseña"
-                type="password"
-                autoComplete="current-password"
-                value={password}
-                onChange={setPassword}
-              />
-            </>
-          ) : (
-            <>
-              <p className="text-sm text-gray-700">
-                Es tu primer ingreso. Define una nueva contraseña.
+      <div className="flex flex-1 items-center justify-center p-4">
+        <div className="w-full max-w-md rounded-xl border border-unipaz-line bg-white p-8 shadow-card">
+          <div className="mb-6 lg:hidden">
+            <Logo />
+          </div>
+          <p className="text-xs font-bold uppercase tracking-wider text-unipaz-accent">Cargar documentos</p>
+          <h2 className="mt-1 text-2xl font-bold text-unipaz-primary">{titulo}</h2>
+
+          <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
+            {newPasswordRequired ? (
+              <>
+                <p className="text-sm text-unipaz-muted">
+                  Es tu primer ingreso. Define una contraseña personal (mínimo 8 caracteres, con
+                  mayúscula, minúscula y número).
+                </p>
+                <Field id="new-password" label="Nueva contraseña" type="password" autoComplete="new-password" value={newPassword} onChange={setNewPassword} autoFocus />
+              </>
+            ) : (
+              <>
+                <Field id="username" label="Correo electrónico" type="email" autoComplete="username" value={username} onChange={setUsername} autoFocus disabled={modo === "codigo"} />
+                {modo === "login" && (
+                  <Field id="password" label="Contraseña" type="password" autoComplete="current-password" value={password} onChange={setPassword} />
+                )}
+                {modo === "codigo" && (
+                  <>
+                    <Field id="code" label="Código de verificación" type="text" autoComplete="one-time-code" value={code} onChange={setCode} autoFocus />
+                    <Field id="reset-password" label="Nueva contraseña" type="password" autoComplete="new-password" value={newPassword} onChange={setNewPassword} />
+                  </>
+                )}
+              </>
+            )}
+
+            {aviso && (
+              <p role="status" className="rounded bg-unipaz-accent/10 px-3 py-2 text-sm text-unipaz-accentDark">
+                {aviso}
               </p>
-              <Field
-                id="new-password"
-                label="Nueva contraseña"
-                type="password"
-                autoComplete="new-password"
-                value={newPassword}
-                onChange={setNewPassword}
-                autoFocus
-              />
-            </>
-          )}
+            )}
+            {error && (
+              <p role="alert" className="rounded bg-status-error/10 px-3 py-2 text-sm text-status-error">
+                {error}
+              </p>
+            )}
 
-          {error && (
-            <p role="alert" className="text-sm text-status-error">
-              {error}
-            </p>
-          )}
+            <button type="submit" disabled={busy} className="btn-primary w-full py-3">
+              {busy ? "Procesando..." : boton}
+            </button>
+          </form>
 
-          <button
-            type="submit"
-            disabled={busy}
-            className="w-full rounded bg-unipaz-accent py-2.5 font-bold text-white hover:bg-unipaz-accentDark focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary focus-visible:ring-offset-2 disabled:opacity-60"
-          >
-            {busy ? "Procesando..." : newPasswordRequired ? "Guardar contraseña" : "Iniciar sesión"}
-          </button>
-        </form>
+          {!newPasswordRequired && (
+            <div className="mt-5 flex items-center justify-between text-sm">
+              {modo === "login" ? (
+                <button type="button" onClick={() => { setModo("recuperar"); setError(null); setAviso(null); }} className="font-semibold text-unipaz-primary hover:underline">
+                  ¿Olvidaste tu contraseña?
+                </button>
+              ) : (
+                <button type="button" onClick={() => { setModo("login"); setError(null); setAviso(null); }} className="font-semibold text-unipaz-primary hover:underline">
+                  ← Volver a iniciar sesión
+                </button>
+              )}
+              {env.consultaUrl && (
+                <a href={env.consultaUrl} className="text-unipaz-muted hover:text-unipaz-primary">
+                  Ir al repositorio
+                </a>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </main>
   );
@@ -99,6 +176,7 @@ function Field({
   onChange,
   autoComplete,
   autoFocus,
+  disabled,
 }: {
   id: string;
   label: string;
@@ -107,10 +185,11 @@ function Field({
   onChange: (v: string) => void;
   autoComplete?: string;
   autoFocus?: boolean;
+  disabled?: boolean;
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-gray-800">
+      <label htmlFor={id} className="mb-1 block text-sm font-semibold text-unipaz-ink">
         {label}
       </label>
       <input
@@ -119,8 +198,9 @@ function Field({
         value={value}
         autoComplete={autoComplete}
         autoFocus={autoFocus}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded border border-gray-300 px-3 py-2 outline-none focus:border-unipaz-primary focus:ring-1 focus:ring-unipaz-primary"
+        className="input py-2.5 disabled:bg-unipaz-light disabled:text-unipaz-muted"
         required
       />
     </div>

@@ -1,15 +1,30 @@
 /** App carga_documentos: requiere sesión de Cognito. */
+import { useState } from "react";
+
 import { RequireAuth } from "@/auth/RequireAuth";
-import { Header } from "@/components/Header";
-import { HelloPage } from "@/features/hello/HelloPage";
+import { Footer } from "@/components/Footer";
+import { Header, type Pestana } from "@/components/Header";
+import { CargaPage } from "@/features/carga/CargaPage";
+import { RecientesPage } from "@/features/carga/RecientesPage";
 
 export function App() {
+  const [pestana, setPestana] = useState<Pestana>("nuevo");
+  // Se incrementa al publicar para refrescar la lista de recientes.
+  const [version, setVersion] = useState(0);
+
   return (
     <RequireAuth>
-      <Header />
-      <main>
-        <HelloPage />
-      </main>
+      <div className="flex min-h-screen flex-col">
+        <Header pestana={pestana} onPestana={setPestana} />
+        <main className="flex-1">
+          {/* Ambas vistas quedan montadas para no perder un formulario a medio llenar. */}
+          <div hidden={pestana !== "nuevo"}>
+            <CargaPage onPublicado={() => setVersion((v) => v + 1)} />
+          </div>
+          {pestana === "recientes" && <RecientesPage version={version} />}
+        </main>
+        <Footer />
+      </div>
     </RequireAuth>
   );
 }

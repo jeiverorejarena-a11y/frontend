@@ -78,15 +78,40 @@ class FrontendStack(Stack):
         )
 
         # El build (web/dist) se genera antes con `build_web.py`. Sin Docker.
+        # Caché del navegador:
+        #   - assets/* llevan hash en el nombre -> 1 año, immutable. No se podan
+        #     (prune=False) para que pestañas abiertas con la versión anterior
+        #     sigan funcionando.
+        #   - index.html y demás archivos -> no-cache: el navegador siempre
+        #     revalida y toma la versión nueva tras cada deploy.
         dist_dir = os.path.join(os.path.dirname(__file__), "..", "web", "dist")
-        s3deploy.BucketDeployment(
+        assets = s3deploy.BucketDeployment(
             self,
             "DeployWeb",
             sources=[s3deploy.Source.asset(dist_dir)],
             destination_bucket=bucket,
+            include=["assets/*"],
+            exclude=["*"],
+            prune=False,
+            cache_control=[
+                s3deploy.CacheControl.set_public(),
+                s3deploy.CacheControl.max_age(Duration.days(365)),
+                s3deploy.CacheControl.immutable(),
+            ],
+        )
+        html = s3deploy.BucketDeployment(
+            self,
+            "DeployWebHtml",
+            sources=[s3deploy.Source.asset(dist_dir)],
+            destination_bucket=bucket,
+            exclude=["assets/*"],
+            prune=False,
+            cache_control=[s3deploy.CacheControl.no_cache()],
             distribution=distribution,
             distribution_paths=["/*"],
         )
+        # index.html referencia los assets nuevos: se sube después de ellos.
+        html.node.add_dependency(assets)
 
         distribution_url = f"https://{distribution.distribution_domain_name}"
         ssm.StringParameter(

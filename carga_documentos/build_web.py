@@ -39,12 +39,18 @@ def main() -> None:
     api_url = ssm_get(ssm, f"{base}/api-carga/url")
     user_pool_id = ssm_get(ssm, f"{base}/cognito/user-pool-id")
     app_client_id = ssm_get(ssm, f"{base}/cognito/app-client-id")
+    # URL de la web pública (enlaces "Ver en el repositorio"). Opcional.
+    try:
+        consulta_url = ssm_get(ssm, f"{base}/web-consulta/url")
+    except ssm.exceptions.ParameterNotFound:
+        consulta_url = ""
 
     env_content = (
         f"VITE_API_URL={api_url}\n"
         f"VITE_AWS_REGION={REGION}\n"
         f"VITE_COGNITO_USER_POOL_ID={user_pool_id}\n"
         f"VITE_COGNITO_APP_CLIENT_ID={app_client_id}\n"
+        f"VITE_CONSULTA_URL={consulta_url}\n"
     )
     (WEB_DIR / ".env.production").write_text(env_content, encoding="utf-8")
     print(f"[build_web] .env.production escrito para env='{env}'")

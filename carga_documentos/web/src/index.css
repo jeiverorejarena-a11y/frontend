@@ -4,7 +4,22 @@
 
 body {
   margin: 0;
-  color: #333333;
-  background: #ffffff;
+  color: #101828;
+  background: #fafafc;
   -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-unipaz-accent px-5 py-2.5 font-bold text-white transition-colors hover:bg-unipaz-accentDark focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-unipaz-primary px-4 py-2 font-semibold text-unipaz-primary transition-colors hover:bg-unipaz-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-unipaz-primary;
+  }
+  .input {
+    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-unipaz-ink outline-none focus:border-unipaz-primary focus:ring-1 focus:ring-unipaz-primary;
+  }
+  .section-title {
+    @apply mb-6 border-b-2 border-unipaz-line pb-3 text-2xl font-bold text-unipaz-primary;
+  }
 }

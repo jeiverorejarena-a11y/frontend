@@ -1,6 +1,7 @@
 """Construye la SPA consulta_documentos (web/) inyectando las VITE_* desde SSM.
 
-Lee de SSM la URL de la API consulta del entorno resuelto en `.cdk-env`,
+Lee de SSM la URL de la API consulta y la URL de la web de carga del entorno
+resuelto en `.cdk-env`,
 escribe `web/.env.production` y ejecuta `npm run build`. El resultado
 (web/dist) lo despliega luego el `frontend_stack` con BucketDeployment.
 
@@ -37,10 +38,19 @@ def main() -> None:
     base = f"/unipaz/{env}/repositorio"
 
     api_url = ssm_get(ssm, f"{base}/api-consulta/url")
+    # URL de la web de carga (botón "Cargar documentos"). Opcional: si aún no
+    # existe el parámetro, el botón no se muestra.
+    try:
+        carga_url = ssm_get(ssm, f"{base}/web-carga/url")
+    except ssm.exceptions.ParameterNotFound:
+        carga_url = ""
 
-    (WEB_DIR / ".env.production").write_text(f"VITE_API_URL={api_url}\n", encoding="utf-8")
+    (WEB_DIR / ".env.production").write_text(
+        f"VITE_API_URL={api_url}\nVITE_CARGA_URL={carga_url}\n", encoding="utf-8"
+    )
     print(f"[build_web] .env.production escrito para env='{env}'")
     print(f"[build_web] API_URL={api_url}")
+    print(f"[build_web] CARGA_URL={carga_url or '(sin definir)'}")
 
     npm = "npm.cmd" if sys.platform == "win32" else "npm"
     if not (WEB_DIR / "node_modules").exists():
