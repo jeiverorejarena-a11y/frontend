@@ -31,6 +31,19 @@ export function numero(n: number | null | undefined): string {
   return n === null || n === undefined ? "—" : n.toLocaleString("es-CO");
 }
 
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const MESES_LARGOS = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+
+/** "2026-12" -> "dic 2026" (corto) o "diciembre de 2026" (largo). */
+export function nombreMes(yyyymm: string, largo = false): string {
+  const [y, m] = yyyymm.split("-").map(Number);
+  if (!y || !m) return yyyymm;
+  return largo ? `${MESES_LARGOS[m - 1]} de ${y}` : `${MESES[m - 1]} ${y}`;
+}
+
 /** Color institucional por escuela (consistente en tarjetas, portadas y gráficas). */
 export function colorEscuela(escuela: string | null | undefined): {
   bg: string;

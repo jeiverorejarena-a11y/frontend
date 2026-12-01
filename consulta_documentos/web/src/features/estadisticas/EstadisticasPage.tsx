@@ -5,17 +5,27 @@
 import { useMemo, useState, type ReactNode } from "react";
 
 import { Estado } from "@/components/Estado";
-import { CalendarIcon, CapIcon, ChartIcon, EscuelaIcon, UploadIcon } from "@/components/Icons";
-import { capitalizar, colorEscuela, numero } from "@/lib/format";
-import type { Busqueda, Estadisticas } from "@/lib/types";
+import {
+  CalendarIcon,
+  CapIcon,
+  ChartIcon,
+  DownloadIcon,
+  EscuelaIcon,
+  EyeIcon,
+  UploadIcon,
+  UsersIcon,
+} from "@/components/Icons";
+import { capitalizar, colorEscuela, nombreMes, numero } from "@/lib/format";
+import type { Busqueda, Estadisticas, Metricas } from "@/lib/types";
 import type { ApiState } from "@/lib/useApi";
 
 interface Props {
   state: ApiState<Estadisticas> & { reload: () => void };
+  metricas?: Metricas;
   onFiltrar: (b: Partial<Busqueda>) => void;
 }
 
-export function EstadisticasPage({ state, onFiltrar }: Props) {
+export function EstadisticasPage({ state, metricas, onFiltrar }: Props) {
   // Mantiene los datos previos si una recarga falla.
   const s = state.data;
 
@@ -41,8 +51,71 @@ export function EstadisticasPage({ state, onFiltrar }: Props) {
           </div>
         )}
         {s && <Contenido s={s} onFiltrar={onFiltrar} />}
+        {metricas && <Uso m={metricas} />}
       </div>
     </div>
+  );
+}
+
+/** Uso del repositorio: usuarios mensuales, visitas, consultas y descargas. */
+function Uso({ m }: { m: Metricas }) {
+  const a = m.actual;
+  const kpis = [
+    { icono: <UsersIcon className="h-6 w-6" />, valor: a.usuarios, label: "Usuarios este mes" },
+    { icono: <ChartIcon className="h-6 w-6" />, valor: a.visitas, label: "Visitas este mes" },
+    { icono: <EyeIcon className="h-6 w-6" />, valor: a.vistas, label: "Consultas de trabajos" },
+    { icono: <DownloadIcon className="h-6 w-6" />, valor: a.descargas, label: "Descargas de documentos" },
+  ];
+  const max = Math.max(1, ...m.serie.map((x) => x.usuarios));
+
+  return (
+    <Tarjeta titulo={`Uso del repositorio · ${nombreMes(m.mes, true)}`} className="mt-8">
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {kpis.map((k) => (
+          <li key={k.label} className="rounded-lg bg-unipaz-light p-4">
+            <span className="text-unipaz-accent">{k.icono}</span>
+            <p className="mt-1 text-3xl font-extrabold text-unipaz-primary">{numero(k.valor)}</p>
+            <p className="text-xs font-semibold text-unipaz-muted">{k.label}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="mb-3 mt-8 text-sm font-bold uppercase tracking-wide text-unipaz-muted">
+        Usuarios por mes (últimos 12 meses)
+      </h3>
+      <div className="flex h-48 items-end gap-1.5 border-b border-l border-unipaz-line pl-1" role="list">
+        {m.serie.map((x) => (
+          <div
+            key={x.mes}
+            role="listitem"
+            title={`${nombreMes(x.mes, true)}: ${numero(x.usuarios)} usuarios · ${numero(x.visitas)} visitas`}
+            aria-label={`${nombreMes(x.mes, true)}: ${x.usuarios} usuarios`}
+            className="group relative flex h-full flex-1 flex-col justify-end"
+          >
+            <span className="pointer-events-none absolute -top-1 left-1/2 hidden -translate-x-1/2 -translate-y-full whitespace-nowrap rounded bg-unipaz-dark px-2 py-1 text-xs font-bold text-white group-hover:block">
+              {numero(x.usuarios)} usuarios
+            </span>
+            <span
+              className={`block w-full rounded-t transition-colors ${
+                x.mes === m.mes ? "bg-unipaz-accent" : "bg-unipaz-primary group-hover:bg-unipaz-accent"
+              }`}
+              style={{ height: `${x.usuarios ? Math.max(3, (x.usuarios / max) * 100) : 0}%` }}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="mt-2 flex gap-1.5 pl-1" aria-hidden>
+        {m.serie.map((x) => (
+          <span key={x.mes} className="flex-1 text-center text-[10px] capitalize text-unipaz-muted sm:text-xs">
+            {nombreMes(x.mes).split(" ")[0]}
+          </span>
+        ))}
+      </div>
+      <p className="mt-4 text-xs text-unipaz-muted">
+        Un usuario es un navegador distinto en el mes (identificador anónimo, sin datos personales). La
+        medición comenzó en diciembre de 2026.
+      </p>
+    </Tarjeta>
   );
 }
 

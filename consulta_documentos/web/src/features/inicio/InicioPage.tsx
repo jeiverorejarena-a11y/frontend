@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 import { Estado } from "@/components/Estado";
 import { capitalizar, numero } from "@/lib/format";
-import type { Busqueda, Estadisticas, Filtros, Pagina, TrabajoResumen } from "@/lib/types";
+import type { Busqueda, Estadisticas, Filtros, Metricas, Pagina, TrabajoResumen } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
 import { FiltrosBar } from "@/features/trabajos/FiltrosBar";
 import { Paginacion } from "@/features/trabajos/Paginacion";
@@ -11,6 +11,7 @@ import { TrabajoItem } from "@/features/trabajos/TrabajoItem";
 
 import { EscuelaCards } from "./EscuelaCards";
 import { Hero } from "./Hero";
+import { Populares } from "./Populares";
 
 const PAGE_SIZE = 10;
 
@@ -18,11 +19,12 @@ interface Props {
   busqueda: Busqueda;
   filtros?: Filtros;
   stats?: Estadisticas;
+  metricas?: Metricas;
   onBuscar: (b: Busqueda) => void;
   onAbrir: (id: number) => void;
 }
 
-export function InicioPage({ busqueda, filtros, stats, onBuscar, onAbrir }: Props) {
+export function InicioPage({ busqueda, filtros, stats, metricas, onBuscar, onAbrir }: Props) {
   const resultados = useApi<Pagina<TrabajoResumen>>("trabajos", {
     q: busqueda.q,
     escuela: busqueda.escuela,
@@ -66,6 +68,8 @@ export function InicioPage({ busqueda, filtros, stats, onBuscar, onAbrir }: Prop
         programa={busqueda.programa}
         onSeleccionar={(escuela, programa = "") => onBuscar({ ...busqueda, escuela, programa, page: 1 })}
       />
+
+      {!filtrando && <Populares metricas={metricas} onAbrir={onAbrir} />}
 
       <section ref={listaRef} aria-labelledby="lista-title" className="mx-auto max-w-6xl scroll-mt-4 px-4 pt-12">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b-2 border-unipaz-line pb-3">

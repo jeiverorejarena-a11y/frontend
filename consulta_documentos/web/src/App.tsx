@@ -4,15 +4,22 @@ import { Header } from "@/components/Header";
 import { EstadisticasPage } from "@/features/estadisticas/EstadisticasPage";
 import { InicioPage } from "@/features/inicio/InicioPage";
 import { FichaModal } from "@/features/trabajos/FichaModal";
+import { useEffect } from "react";
+
 import { useRuta } from "@/lib/router";
-import type { Estadisticas, Filtros } from "@/lib/types";
+import type { Estadisticas, Filtros, Metricas } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
+import { registrarVisita } from "@/lib/visitante";
 
 export function App() {
   const { ruta, irInicio, irEstadisticas, buscar, abrirTrabajo, cerrarTrabajo } = useRuta();
-  // Se cargan una vez y se comparten entre vistas (la API las cachea 5 min).
+  // Se cargan una vez y se comparten entre vistas (la API las cachea 2-5 min).
   const filtros = useApi<Filtros>("filtros");
   const stats = useApi<Estadisticas>("estadisticas");
+  const metricas = useApi<Metricas>("metricas");
+
+  // Una visita por sesión para "usuarios mensuales" (ID anónimo, sin datos personales).
+  useEffect(registrarVisita, []);
 
   function irEscuelas() {
     if (ruta.vista !== "inicio") irInicio();
@@ -38,12 +45,13 @@ export function App() {
 
       <main id="contenido" className="flex-1">
         {ruta.vista === "estadisticas" ? (
-          <EstadisticasPage state={stats} onFiltrar={(b) => irInicio(b)} />
+          <EstadisticasPage state={stats} metricas={metricas.data} onFiltrar={(b) => irInicio(b)} />
         ) : (
           <InicioPage
             busqueda={ruta.busqueda}
             filtros={filtros.data}
             stats={stats.data}
+            metricas={metricas.data}
             onBuscar={buscar}
             onAbrir={abrirTrabajo}
           />

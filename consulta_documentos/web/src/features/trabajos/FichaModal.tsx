@@ -1,15 +1,17 @@
 /** Ficha técnica completa de un trabajo (modal accesible) con acceso al documento. */
 import { useEffect, useRef, useState } from "react";
 
-import { CloseIcon, DownloadIcon, EscuelaIcon, FileIcon, InfoIcon, LinkIcon } from "@/components/Icons";
+import { CloseIcon, DownloadIcon, EscuelaIcon, EyeIcon, FileIcon, InfoIcon, LinkIcon } from "@/components/Icons";
 import { Estado } from "@/components/Estado";
-import { ApiError, apiGet } from "@/lib/apiClient";
-import { capitalizar, colorEscuela, palabrasClave } from "@/lib/format";
+import { ApiError, apiGet, buildUrl } from "@/lib/apiClient";
+import { capitalizar, colorEscuela, numero, palabrasClave } from "@/lib/format";
 import type { Documento, Trabajo } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
+import { visitanteId } from "@/lib/visitante";
 
 export function FichaModal({ id, onCerrar }: { id: number; onCerrar: () => void }) {
-  const state = useApi<Trabajo>(`trabajos/${id}`);
+  // `v` = visitante anónimo: la API cuenta la vista (1 por trabajo al día).
+  const state = useApi<Trabajo>(`trabajos/${id}`, { v: visitanteId() });
   const cerrarRef = useRef<HTMLButtonElement>(null);
   const [copiado, setCopiado] = useState(false);
 
@@ -77,6 +79,21 @@ export function FichaModal({ id, onCerrar }: { id: number; onCerrar: () => void 
               <h2 id="ficha-titulo" className="text-xl font-bold leading-snug text-unipaz-primary">
                 {t.titulo ?? "(Sin título)"}
               </h2>
+
+              {t.metricas && (
+                <p className="mt-3 flex flex-wrap gap-4 text-sm text-unipaz-muted">
+                  <span className="flex items-center gap-1.5">
+                    <EyeIcon className="h-4 w-4 text-unipaz-primary" />
+                    <b className="text-unipaz-ink">{numero(t.metricas.vistas)}</b>
+                    {t.metricas.vistas === 1 ? "consulta" : "consultas"}
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <DownloadIcon className="h-4 w-4 text-unipaz-primary" />
+                    <b className="text-unipaz-ink">{numero(t.metricas.descargas)}</b>
+                    {t.metricas.descargas === 1 ? "descarga" : "descargas"}
+                  </span>
+                </p>
+              )}
 
               <dl className="mt-5 grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-[max-content_1fr]">
                 <Fila label="Autor(es)" valor={capitalizar(t.autor)} />
@@ -153,7 +170,9 @@ function DocumentoBloque({ id, documento }: { id: number; documento: Documento |
   async function descargar() {
     setEstado("cargando");
     try {
-      const { url } = await apiGet<{ url: string }>(`trabajos/${id}/descarga`);
+      const { url } = await apiGet<{ url: string }>(`trabajos/${id}/descarga`, {
+        params: { v: visitanteId() },
+      });
       // La URL responde con Content-Disposition: attachment -> descarga sin salir de la página.
       window.location.assign(url);
       setEstado("idle");
@@ -201,7 +220,13 @@ function DocumentoBloque({ id, documento }: { id: number; documento: Documento |
         </div>
       </div>
       {documento.tipo === "enlace" ? (
-        <a href={documento.url} target="_blank" rel="noopener noreferrer" className="btn-primary py-2 text-sm">
+        // Pasa por la API (cuenta la descarga) y redirige a Drive.
+        <a
+          href={buildUrl(`trabajos/${id}/abrir`, { v: visitanteId() })}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary py-2 text-sm"
+        >
           <FileIcon className="h-4 w-4" /> Ver documento
         </a>
       ) : (

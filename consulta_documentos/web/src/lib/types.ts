@@ -21,6 +21,34 @@ export interface Trabajo extends Omit<TrabajoResumen, "resumen_truncado" | "tien
   codigo: string | null;
   creado_en: string | null;
   documento: Documento | null;
+  metricas?: { vistas: number; descargas: number };
+}
+
+/** Trabajo en un ranking de "más consultados/descargados". */
+export interface TrabajoPopular {
+  id: number;
+  titulo: string | null;
+  autor: string | null;
+  anio: number | null;
+  escuela: string | null;
+  programa: string | null;
+  total: number;
+}
+
+export interface MesMetricas {
+  mes: string; // YYYY-MM
+  usuarios: number;
+  visitas: number;
+  vistas: number;
+  descargas: number;
+}
+
+export interface Metricas {
+  mes: string;
+  actual: MesMetricas;
+  serie: MesMetricas[]; // últimos 12 meses, del más antiguo al actual
+  mas_consultados: { mes: TrabajoPopular[]; total: TrabajoPopular[] };
+  mas_descargados: { mes: TrabajoPopular[]; total: TrabajoPopular[] };
 }
 
 export interface Pagina<T> {
