@@ -19,14 +19,14 @@ export function Footer() {
             href="https://unipaz.edu.co/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-white hover:text-unipaz-accent"
+            className="font-semibold text-white hover:underline"
           >
             unipaz.edu.co
           </a>
           <p className="mt-1">Consulta libre y gratuita de la producción académica.</p>
         </div>
       </div>
-      <div className="h-1.5 bg-gradient-to-r from-unipaz-accent via-unipaz-primary to-unipaz-orange" />
+      <div className="h-1.5 bg-gradient-to-r from-unipaz-intense via-unipaz-primary to-unipaz-intense" />
     </footer>
   );
 }

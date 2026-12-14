@@ -28,7 +28,7 @@ export function TrabajoItem({ trabajo, onAbrir }: { trabajo: TrabajoResumen; onA
             <button
               type="button"
               onClick={onAbrir}
-              className="inline-flex items-center gap-1 rounded border border-status-error/30 bg-status-error/5 px-2 py-0.5 text-xs font-bold text-status-error hover:bg-status-error/10"
+              className="inline-flex items-center gap-1 rounded border border-unipaz-primary/30 bg-unipaz-primary/5 px-2 py-0.5 text-xs font-bold text-unipaz-primary hover:bg-unipaz-primary/10"
             >
               <FileIcon className="h-3.5 w-3.5" /> PDF disponible
             </button>

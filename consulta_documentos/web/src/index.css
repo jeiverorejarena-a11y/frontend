@@ -11,7 +11,7 @@ body {
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-unipaz-accent px-5 py-2.5 font-bold text-white transition-colors hover:bg-unipaz-accentDark focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-unipaz-primary px-5 py-2.5 font-bold text-white transition-colors hover:bg-unipaz-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-md border-2 border-unipaz-primary px-4 py-2 font-semibold text-unipaz-primary transition-colors hover:bg-unipaz-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-unipaz-primary;

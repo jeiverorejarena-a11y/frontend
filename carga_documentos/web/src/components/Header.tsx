@@ -11,7 +11,7 @@ export function Header({ pestana, onPestana }: { pestana: Pestana; onPestana: (p
   const { user, signOut } = useAuth();
   const tab =
     "px-4 py-4 text-sm font-semibold transition-colors hover:bg-white/10 focus:outline-none focus-visible:bg-white/15";
-  const activo = "border-b-[3px] border-unipaz-accent";
+  const activo = "border-b-[3px] border-white";
 
   return (
     <header>
@@ -26,7 +26,7 @@ export function Header({ pestana, onPestana }: { pestana: Pestana; onPestana: (p
         {env.consultaUrl && (
           <a
             href={env.consultaUrl}
-            className="hidden text-sm font-semibold text-unipaz-primary hover:text-unipaz-orange md:block"
+            className="hidden text-sm font-semibold text-unipaz-primary hover:text-unipaz-intense hover:underline md:block"
           >
             Ver repositorio público →
           </a>

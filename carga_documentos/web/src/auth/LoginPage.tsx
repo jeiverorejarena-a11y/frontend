@@ -99,7 +99,7 @@ export function LoginPage() {
           </p>
           <p className="mt-8 text-sm text-white/70">Instituto Universitario de la Paz · Barrancabermeja</p>
         </div>
-        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-unipaz-accent via-unipaz-primary to-unipaz-orange" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-unipaz-intense via-unipaz-primary to-unipaz-intense" />
       </aside>
 
       <div className="flex flex-1 items-center justify-center p-4">
@@ -107,7 +107,7 @@ export function LoginPage() {
           <div className="mb-6 lg:hidden">
             <Logo />
           </div>
-          <p className="text-xs font-bold uppercase tracking-wider text-unipaz-accent">Cargar documentos</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-unipaz-intense">Cargar documentos</p>
           <h2 className="mt-1 text-2xl font-bold text-unipaz-primary">{titulo}</h2>
 
           <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
@@ -135,7 +135,7 @@ export function LoginPage() {
             )}
 
             {aviso && (
-              <p role="status" className="rounded bg-unipaz-accent/10 px-3 py-2 text-sm text-unipaz-accentDark">
+              <p role="status" className="rounded bg-unipaz-primary/10 px-3 py-2 text-sm text-unipaz-primary">
                 {aviso}
               </p>
             )}

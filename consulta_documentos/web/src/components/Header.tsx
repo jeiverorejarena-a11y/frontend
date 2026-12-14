@@ -15,7 +15,7 @@ interface Props {
 export function Header({ vista, onInicio, onEscuelas, onEstadisticas }: Props) {
   const link =
     "flex items-center gap-2 px-4 py-4 text-sm font-semibold transition-colors hover:bg-white/10 focus:outline-none focus-visible:bg-white/15";
-  const activo = "border-b-[3px] border-unipaz-accent";
+  const activo = "border-b-[3px] border-white";
 
   return (
     <header>
@@ -37,15 +37,26 @@ export function Header({ vista, onInicio, onEscuelas, onEstadisticas }: Props) {
           href="https://unipaz.edu.co/"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden text-sm font-semibold text-unipaz-primary hover:text-unipaz-orange md:block"
+          className="hidden text-sm font-semibold text-unipaz-primary hover:text-unipaz-intense hover:underline md:block"
         >
           unipaz.edu.co
         </a>
       </div>
 
       <nav aria-label="Principal" className="bg-unipaz-dark text-white">
-        <div className="flex flex-wrap items-center justify-between px-2 md:px-10">
-          <ul className="flex flex-wrap">
+        <div className="flex flex-wrap items-center px-2 md:px-10">
+          <ul className="flex flex-wrap items-center">
+            {/* Primero del menú, al lado de Consultar. */}
+            {env.cargaUrl && (
+              <li>
+                <a
+                  href={env.cargaUrl}
+                  className="my-2 mr-2 flex items-center gap-2 rounded-md border border-white/70 px-4 py-2 text-sm font-bold transition-colors hover:bg-white hover:text-unipaz-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <UploadIcon className="h-4 w-4" /> Cargar documentos
+                </a>
+              </li>
+            )}
             <li>
               <button type="button" onClick={onInicio} className={`${link} ${vista === "inicio" ? activo : ""}`}>
                 <SearchIcon className="h-4 w-4" /> Consultar
@@ -66,14 +77,6 @@ export function Header({ vista, onInicio, onEscuelas, onEstadisticas }: Props) {
               </button>
             </li>
           </ul>
-          {env.cargaUrl && (
-            <a
-              href={env.cargaUrl}
-              className="my-2 mr-2 flex items-center gap-2 rounded-md bg-unipaz-accent px-4 py-2 text-sm font-bold transition-colors hover:bg-unipaz-accentDark focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <UploadIcon className="h-4 w-4" /> Cargar documentos
-            </a>
-          )}
         </div>
       </nav>
     </header>

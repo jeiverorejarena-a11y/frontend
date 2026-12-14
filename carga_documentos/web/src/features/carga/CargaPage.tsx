@@ -232,7 +232,7 @@ export function CargaPage({ onPublicado }: { onPublicado: () => void }) {
                           type="button"
                           onClick={() => set("autores", form.autores.filter((_, j) => j !== i))}
                           aria-label={`Quitar autor ${i + 1}`}
-                          className="rounded p-2 text-unipaz-muted hover:bg-status-error/10 hover:text-status-error"
+                          className="rounded p-2 text-unipaz-muted hover:bg-unipaz-primary/10 hover:text-unipaz-primary"
                         >
                           <CloseIcon className="h-4 w-4" />
                         </button>
@@ -284,7 +284,7 @@ export function CargaPage({ onPublicado }: { onPublicado: () => void }) {
               {separarPalabras(form.palabrasClave).length > 0 && (
                 <ul className="flex flex-wrap gap-1.5" aria-label="Vista previa de palabras clave">
                   {separarPalabras(form.palabrasClave).map((p) => (
-                    <li key={p} className="rounded-full border border-unipaz-accent/30 bg-unipaz-accent/5 px-2.5 py-0.5 text-xs font-semibold text-unipaz-accentDark">
+                    <li key={p} className="max-w-full rounded-full border border-unipaz-primary/20 bg-unipaz-primary/5 px-2.5 py-0.5 text-xs font-semibold text-unipaz-primary [overflow-wrap:anywhere]">
                       {p}
                     </li>
                   ))}
@@ -321,7 +321,7 @@ export function CargaPage({ onPublicado }: { onPublicado: () => void }) {
             <div role="status" aria-live="polite" className="rounded-lg border border-unipaz-line bg-white p-4">
               <p className="mb-2 text-sm font-semibold text-unipaz-ink">Subiendo PDF... {fase.progreso}%</p>
               <div className="h-2.5 overflow-hidden rounded-full bg-unipaz-light">
-                <div className="h-full rounded-full bg-unipaz-accent transition-all" style={{ width: `${fase.progreso}%` }} />
+                <div className="h-full rounded-full bg-unipaz-primary transition-all" style={{ width: `${fase.progreso}%` }} />
               </div>
             </div>
           )}
@@ -342,7 +342,7 @@ export function CargaPage({ onPublicado }: { onPublicado: () => void }) {
 function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
     <div className="space-y-4 rounded-xl border border-unipaz-line bg-white p-6 shadow-card">
-      <h2 className="border-l-4 border-unipaz-accent pl-3 text-sm font-bold uppercase tracking-wider text-unipaz-primary">
+      <h2 className="border-l-4 border-unipaz-primary pl-3 text-sm font-bold uppercase tracking-wider text-unipaz-primary">
         {titulo}
       </h2>
       {children}
@@ -381,7 +381,7 @@ function Exito({ creado, onNuevo }: { creado: TrabajoCreado; onNuevo: () => void
   return (
     <section className="mx-auto max-w-2xl px-4 py-16 text-center">
       <div className="rounded-xl border border-unipaz-line bg-white p-10 shadow-card">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-unipaz-accent text-3xl text-white">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-unipaz-primary text-3xl text-white">
           ✓
         </div>
         <h1 className="mt-5 text-2xl font-bold text-unipaz-primary">Trabajo publicado</h1>

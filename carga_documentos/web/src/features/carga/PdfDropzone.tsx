@@ -29,9 +29,9 @@ export function PdfDropzone({ archivo, maxMb, error, disabled, onArchivo }: Prop
 
   if (archivo) {
     return (
-      <div className="flex items-center justify-between gap-4 rounded-lg border-2 border-unipaz-accent/40 bg-unipaz-accent/5 px-4 py-3">
+      <div className="flex items-center justify-between gap-4 rounded-lg border-2 border-unipaz-primary/30 bg-unipaz-primary/5 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-9 shrink-0 items-center justify-center rounded bg-status-error text-[10px] font-extrabold text-white">
+          <span className="flex h-11 w-9 shrink-0 items-center justify-center rounded bg-unipaz-primary text-[10px] font-extrabold text-white">
             PDF
           </span>
           <div className="min-w-0">
@@ -47,7 +47,7 @@ export function PdfDropzone({ archivo, maxMb, error, disabled, onArchivo }: Prop
               if (inputRef.current) inputRef.current.value = "";
             }}
             aria-label="Quitar archivo"
-            className="rounded p-1.5 text-unipaz-muted hover:bg-white hover:text-status-error"
+            className="rounded p-1.5 text-unipaz-muted hover:bg-white hover:text-unipaz-primary"
           >
             <CloseIcon className="h-5 w-5" />
           </button>
@@ -68,7 +68,7 @@ export function PdfDropzone({ archivo, maxMb, error, disabled, onArchivo }: Prop
         onDrop={onDrop}
         className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors ${
           encima
-            ? "border-unipaz-accent bg-unipaz-accent/5"
+            ? "border-unipaz-primary bg-unipaz-primary/5"
             : error
               ? "border-status-error bg-status-error/5"
               : "border-gray-300 bg-unipaz-light hover:border-unipaz-primary"

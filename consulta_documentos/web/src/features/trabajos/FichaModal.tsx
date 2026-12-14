@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CloseIcon, DownloadIcon, EscuelaIcon, EyeIcon, FileIcon, InfoIcon, LinkIcon } from "@/components/Icons";
 import { Estado } from "@/components/Estado";
 import { ApiError, apiGet, buildUrl } from "@/lib/apiClient";
-import { capitalizar, colorEscuela, numero, palabrasClave } from "@/lib/format";
+import { capitalizar, numero, palabrasClave } from "@/lib/format";
 import type { Documento, Trabajo } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
 import { visitanteId } from "@/lib/visitante";
@@ -38,7 +38,6 @@ export function FichaModal({ id, onCerrar }: { id: number; onCerrar: () => void 
   }
 
   const t = state.status === "ok" ? state.data : undefined;
-  const c = colorEscuela(t?.escuela);
 
   return (
     <div
@@ -52,7 +51,7 @@ export function FichaModal({ id, onCerrar }: { id: number; onCerrar: () => void 
         onClick={(e) => e.stopPropagation()}
         className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl"
       >
-        <div className={`flex items-start justify-between gap-4 px-6 py-5 text-white ${c.bg}`}>
+        <div className="flex items-start justify-between gap-4 bg-unipaz-primary px-6 py-5 text-white">
           <div className="flex items-center gap-3">
             <EscuelaIcon escuela={t?.escuela} className="h-8 w-8 shrink-0" />
             <div>
@@ -106,7 +105,7 @@ export function FichaModal({ id, onCerrar }: { id: number; onCerrar: () => void 
 
               {t.resumen && (
                 <section className="mt-6">
-                  <h3 className="mb-2 border-l-4 border-unipaz-accent pl-2 text-sm font-bold uppercase tracking-wide text-unipaz-primary">
+                  <h3 className="mb-2 border-l-4 border-unipaz-primary pl-2 text-sm font-bold uppercase tracking-wide text-unipaz-primary">
                     Resumen
                   </h3>
                   <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">{t.resumen}</p>
@@ -115,12 +114,12 @@ export function FichaModal({ id, onCerrar }: { id: number; onCerrar: () => void 
 
               {palabrasClave(t.palabras_clave).length > 0 && (
                 <section className="mt-6">
-                  <h3 className="mb-2 border-l-4 border-unipaz-accent pl-2 text-sm font-bold uppercase tracking-wide text-unipaz-primary">
+                  <h3 className="mb-2 border-l-4 border-unipaz-primary pl-2 text-sm font-bold uppercase tracking-wide text-unipaz-primary">
                     Palabras clave
                   </h3>
                   <ul className="flex flex-wrap gap-1.5">
                     {palabrasClave(t.palabras_clave).map((p) => (
-                      <li key={p} className="rounded-full border border-unipaz-accent/30 bg-unipaz-accent/5 px-3 py-1 text-xs font-semibold text-unipaz-accentDark">
+                      <li key={p} className="max-w-full rounded-full border border-unipaz-primary/20 bg-unipaz-primary/5 px-3 py-1 text-xs font-semibold text-unipaz-primary [overflow-wrap:anywhere]">
                         {p}
                       </li>
                     ))}
@@ -197,9 +196,9 @@ function DocumentoBloque({ id, documento }: { id: number; documento: Documento |
   }
 
   return (
-    <section className="mt-6 flex flex-col items-start gap-3 rounded-lg border border-unipaz-accent/30 bg-unipaz-accent/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <section className="mt-6 flex flex-col items-start gap-3 rounded-lg border border-unipaz-primary/20 bg-unipaz-primary/5 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-9 shrink-0 items-center justify-center rounded bg-status-error text-[10px] font-extrabold text-white">
+        <span className="flex h-11 w-9 shrink-0 items-center justify-center rounded bg-unipaz-primary text-[10px] font-extrabold text-white">
           PDF
         </span>
         <div>
@@ -213,7 +212,7 @@ function DocumentoBloque({ id, documento }: { id: number; documento: Documento |
             </p>
           )}
           {estado === "espera" && (
-            <p role="status" aria-live="polite" className="mt-1 text-xs font-semibold text-status-warning">
+            <p role="status" aria-live="polite" className="mt-1 text-xs font-semibold text-unipaz-intense">
               Ya descargaste este documento. Podrás descargarlo de nuevo en {espera} s.
             </p>
           )}
