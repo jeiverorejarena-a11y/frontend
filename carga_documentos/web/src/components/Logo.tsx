@@ -31,8 +31,8 @@ export function Logo({
     <img
       src={variante === "blanco" ? "/logo-unipaz-blanco.png" : "/logo-unipaz.png"}
       alt={ALT}
-      width={398}
-      height={384}
+      width={531}
+      height={512}
       className={className}
       onError={() => setError(true)}
     />
