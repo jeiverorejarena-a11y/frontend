@@ -60,7 +60,12 @@ export function InicioPage({ busqueda, filtros, stats, metricas, onBuscar, onAbr
   return (
     <>
       <FotoPortada />
-      <Hero q={busqueda.q} stats={stats} onBuscar={(q) => onBuscar({ ...busqueda, q, page: 1 })} />
+      <Hero
+        q={busqueda.q}
+        stats={stats}
+        metricas={metricas}
+        onBuscar={(q) => onBuscar({ ...busqueda, q, page: 1 })}
+      />
 
       {!filtrando && <Populares metricas={metricas} onAbrir={onAbrir} />}
 

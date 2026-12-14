@@ -47,6 +47,8 @@ export interface Metricas {
   mes: string;
   actual: MesMetricas;
   serie: MesMetricas[]; // últimos 12 meses, del más antiguo al actual
+  /** Acumulado desde que empezó la medición (diciembre de 2026). */
+  totales: { vistas: number; descargas: number };
   mas_consultados: { mes: TrabajoPopular[]; total: TrabajoPopular[] };
   mas_descargados: { mes: TrabajoPopular[]; total: TrabajoPopular[] };
 }
