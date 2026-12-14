@@ -71,6 +71,12 @@ export const UsersIcon = (p: P) => (
 export const TrendIcon = (p: P) => (
   <svg {...base(p)}><path d="m3 17 6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg>
 );
+export const PauseIcon = (p: P) => (
+  <svg {...base(p)}><path d="M9 5v14M15 5v14" /></svg>
+);
+export const PlayIcon = (p: P) => (
+  <svg {...base(p)}><path d="M8 5.5v13l10-6.5z" /></svg>
+);
 export const InfoIcon = (p: P) => (
   <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 16v-5M12 8h.01" /></svg>
 );

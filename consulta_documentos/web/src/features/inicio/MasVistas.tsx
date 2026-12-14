@@ -2,15 +2,17 @@
  * "Publicaciones más vistas": carrusel 3D con los 5 trabajos más vistos
  * (histórico). La portada del centro va al frente y las demás rotan detrás.
  *
- * - Giro automático cada 4,5 s; se pausa con el mouse encima, con el foco del
- *   teclado dentro o si el sistema pide "reducir movimiento".
+ * - Giro automático cada 4,5 s; se pausa con el mouse encima o con el foco del
+ *   teclado dentro, y el botón "Pausar" lo detiene (WCAG 2.2.2).
+ * - Si el sistema pide "reducir movimiento" (p. ej. animaciones de Windows
+ *   apagadas), las portadas se deslizan igual pero más rápido y sin giro 3D.
  * - Navegación: clic en una portada lateral, flechas, puntos, teclado (← →)
  *   y deslizar con el dedo en celular.
  * - Clic en la portada central o en "Ver documento" abre la ficha.
  */
 import { useEffect, useRef, useState } from "react";
 
-import { ChevronLeft, ChevronRight, EyeIcon } from "@/components/Icons";
+import { ChevronLeft, ChevronRight, EyeIcon, PauseIcon, PlayIcon } from "@/components/Icons";
 import { capitalizar, numero } from "@/lib/format";
 import type { Metricas } from "@/lib/types";
 import { PortadaUnipaz } from "@/features/trabajos/PortadaUnipaz";
@@ -42,7 +44,10 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
   const trabajos = (metricas?.mas_consultados.total ?? []).slice(0, CANTIDAD);
   const n = trabajos.length;
   const [activo, setActivo] = useState(0);
+  /** Pausa temporal: mouse encima o foco dentro del carrusel. */
   const [pausa, setPausa] = useState(false);
+  /** Detenido por el usuario con el botón "Pausar". */
+  const [detenido, setDetenido] = useState(false);
   const reducido = useMovimientoReducido();
   const toqueX = useRef<number | null>(null);
 
@@ -53,10 +58,10 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
 
   // Giro automático: se reprograma tras cada cambio (también los manuales).
   useEffect(() => {
-    if (n < 2 || pausa || reducido) return;
+    if (n < 2 || pausa || detenido) return;
     const t = window.setTimeout(() => setActivo((a) => (a + 1) % n), INTERVALO_MS);
     return () => window.clearTimeout(t);
-  }, [activo, pausa, reducido, n]);
+  }, [activo, pausa, detenido, n]);
 
   if (n === 0) return null;
 
@@ -112,6 +117,8 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
               const p = POSICIONES[Math.abs(d)] ?? POSICIONES[2];
               const signo = d < 0 ? -1 : 1;
               const esCentro = d === 0;
+              // Con "reducir movimiento" se desliza igual, pero sin el giro 3D.
+              const giro = reducido ? 0 : signo * p.giro;
               return (
                 <button
                   key={t.id}
@@ -120,11 +127,11 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
                   aria-hidden={!esCentro}
                   aria-label={esCentro ? `Ver la ficha de ${t.titulo ?? "este trabajo"}` : undefined}
                   onClick={() => (esCentro ? onAbrir(t.id) : ir(i))}
-                  className={`absolute left-1/2 top-1/2 aspect-[3/4.15] w-28 transition-[transform,opacity,box-shadow] duration-700 ease-[cubic-bezier(.22,.8,.28,1)] focus:outline-none focus-visible:ring-4 focus-visible:ring-unipaz-primary/40 motion-reduce:transition-none sm:w-36 md:w-40 ${
+                  className={`absolute left-1/2 top-1/2 aspect-[3/4.15] w-28 transition-[transform,opacity,box-shadow] duration-700 ease-[cubic-bezier(.22,.8,.28,1)] focus:outline-none focus-visible:ring-4 focus-visible:ring-unipaz-primary/40 motion-reduce:duration-300 sm:w-36 md:w-40 ${
                     esCentro ? "shadow-[0_12px_28px_rgba(25,33,74,0.32)]" : "shadow-[0_8px_20px_rgba(25,33,74,0.2)]"
                   }`}
                   style={{
-                    transform: `translate(-50%, -50%) translateX(${signo * p.x}%) scale(${p.escala}) rotateY(${signo * p.giro}deg)`,
+                    transform: `translate(-50%, -50%) translateX(${signo * p.x}%) scale(${p.escala}) rotateY(${giro}deg)`,
                     opacity: p.opacidad,
                     zIndex: p.z,
                   }}
@@ -157,22 +164,34 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
           </button>
         </div>
 
-        {/* Indicadores */}
+        {/* Indicadores + pausa del giro automático */}
         {n > 1 && (
-          <div className="mt-5 flex justify-center gap-2" role="tablist" aria-label="Elegir publicación">
-            {trabajos.map((t, i) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={i === activo}
-                aria-label={`Publicación ${i + 1} de ${n}`}
-                onClick={() => ir(i)}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
-                  i === activo ? "w-7 bg-unipaz-primary" : "w-2.5 bg-[#C7C8D3] hover:bg-unipaz-muted"
-                }`}
-              />
-            ))}
+          <div className="mt-5 flex items-center justify-center gap-4">
+            <div className="flex gap-2" role="tablist" aria-label="Elegir publicación">
+              {trabajos.map((t, i) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === activo}
+                  aria-label={`Publicación ${i + 1} de ${n}`}
+                  onClick={() => ir(i)}
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                    i === activo ? "w-7 bg-unipaz-primary" : "w-2.5 bg-[#C7C8D3] hover:bg-unipaz-muted"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setDetenido((d) => !d)}
+              aria-pressed={detenido}
+              aria-label={detenido ? "Reanudar el giro automático" : "Pausar el giro automático"}
+              title={detenido ? "Reanudar" : "Pausar"}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-unipaz-line bg-white text-unipaz-primary transition-colors hover:bg-unipaz-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary"
+            >
+              {detenido ? <PlayIcon className="h-4 w-4" /> : <PauseIcon className="h-4 w-4" />}
+            </button>
           </div>
         )}
       </div>
