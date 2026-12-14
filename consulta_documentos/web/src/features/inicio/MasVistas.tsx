@@ -67,7 +67,7 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
     <section
       aria-roledescription="carrusel"
       aria-labelledby="mas-vistas-title"
-      className="bg-gradient-to-b from-unipaz-light to-[#EEF0F8] px-4 pb-10 pt-12"
+      className="bg-gradient-to-b from-unipaz-light to-[#EEF0F8] px-4 pb-8 pt-10"
       onMouseEnter={() => setPausa(true)}
       onMouseLeave={() => setPausa(false)}
       onFocus={() => setPausa(true)}
@@ -75,8 +75,8 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPausa(false);
       }}
     >
-      <div className="mx-auto max-w-5xl">
-        <h2 id="mas-vistas-title" className="text-center text-3xl font-extrabold text-unipaz-primary md:text-4xl">
+      <div className="mx-auto max-w-4xl">
+        <h2 id="mas-vistas-title" className="text-center text-2xl font-extrabold text-unipaz-primary md:text-3xl">
           Publicaciones más vistas
         </h2>
         <p className="mt-2 text-center text-sm text-unipaz-muted">
@@ -84,7 +84,7 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
         </p>
 
         <div
-          className="relative mt-8 flex items-center"
+          className="relative mt-6 flex items-center"
           tabIndex={0}
           aria-label="Usa las flechas izquierda y derecha para cambiar de publicación"
           onKeyDown={(e) => {
@@ -104,7 +104,7 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
           )}
 
           {/* Escenario 3D */}
-          <div className="relative h-[260px] flex-1 overflow-hidden [perspective:1200px] sm:h-[330px] md:h-[360px]">
+          <div className="relative h-[190px] flex-1 overflow-hidden [perspective:1000px] sm:h-[220px] md:h-[240px]">
             {trabajos.map((t, i) => {
               // Distancia al centro en el rango [-2, 2] (circular).
               let d = (i - activo + n) % n;
@@ -120,8 +120,8 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
                   aria-hidden={!esCentro}
                   aria-label={esCentro ? `Ver la ficha de ${t.titulo ?? "este trabajo"}` : undefined}
                   onClick={() => (esCentro ? onAbrir(t.id) : ir(i))}
-                  className={`absolute left-1/2 top-1/2 aspect-[3/4.15] w-40 transition-[transform,opacity,box-shadow] duration-700 ease-[cubic-bezier(.22,.8,.28,1)] focus:outline-none focus-visible:ring-4 focus-visible:ring-unipaz-primary/40 motion-reduce:transition-none sm:w-52 md:w-56 ${
-                    esCentro ? "shadow-[0_18px_40px_rgba(25,33,74,0.35)]" : "shadow-[0_8px_20px_rgba(25,33,74,0.2)]"
+                  className={`absolute left-1/2 top-1/2 aspect-[3/4.15] w-28 transition-[transform,opacity,box-shadow] duration-700 ease-[cubic-bezier(.22,.8,.28,1)] focus:outline-none focus-visible:ring-4 focus-visible:ring-unipaz-primary/40 motion-reduce:transition-none sm:w-36 md:w-40 ${
+                    esCentro ? "shadow-[0_12px_28px_rgba(25,33,74,0.32)]" : "shadow-[0_8px_20px_rgba(25,33,74,0.2)]"
                   }`}
                   style={{
                     transform: `translate(-50%, -50%) translateX(${signo * p.x}%) scale(${p.escala}) rotateY(${signo * p.giro}deg)`,
@@ -129,13 +129,7 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
                     zIndex: p.z,
                   }}
                 >
-                  <PortadaUnipaz
-                    titulo={t.titulo}
-                    autor={t.autor}
-                    escuela={t.escuela}
-                    anio={t.anio}
-                    posicion={i + 1}
-                  />
+                  <PortadaUnipaz posicion={i + 1} />
                 </button>
               );
             })}
@@ -147,25 +141,25 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
         </div>
 
         {/* Datos del trabajo al frente */}
-        <div key={actual.id} className="animate-aparecer mx-auto mt-6 max-w-3xl text-center" aria-live={pausa ? "polite" : "off"}>
-          <h3 className="line-clamp-2 text-xl font-extrabold leading-snug text-unipaz-dark md:text-2xl">
+        <div key={actual.id} className="animate-aparecer mx-auto mt-5 max-w-2xl text-center" aria-live={pausa ? "polite" : "off"}>
+          <h3 className="line-clamp-2 text-lg font-extrabold leading-snug text-unipaz-dark md:text-xl">
             {capitalizar(actual.titulo) || "Sin título"}
           </h3>
           <p className="mt-2 text-sm text-unipaz-muted">
             {[capitalizar(actual.autor), capitalizar(actual.programa), actual.anio].filter(Boolean).join(" · ")}
           </p>
-          <p className="mt-3 flex items-center justify-center gap-2 font-bold text-unipaz-primary">
+          <p className="mt-2 flex items-center justify-center gap-2 text-sm font-bold text-unipaz-primary">
             <EyeIcon className="h-5 w-5" />
             {numero(actual.total)} {actual.total === 1 ? "vista" : "vistas"}
           </p>
-          <button type="button" onClick={() => onAbrir(actual.id)} className="btn-primary mt-5 bg-unipaz-primary hover:bg-unipaz-dark">
+          <button type="button" onClick={() => onAbrir(actual.id)} className="btn-primary mt-4 bg-unipaz-primary py-2 text-sm hover:bg-unipaz-dark">
             Ver documento
           </button>
         </div>
 
         {/* Indicadores */}
         {n > 1 && (
-          <div className="mt-6 flex justify-center gap-2" role="tablist" aria-label="Elegir publicación">
+          <div className="mt-5 flex justify-center gap-2" role="tablist" aria-label="Elegir publicación">
             {trabajos.map((t, i) => (
               <button
                 key={t.id}
@@ -193,7 +187,7 @@ function Flecha({ lado, onClick }: { lado: "izq" | "der"; onClick: () => void })
       type="button"
       onClick={onClick}
       aria-label={lado === "izq" ? "Publicación anterior" : "Publicación siguiente"}
-      className="z-[60] flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-unipaz-line bg-white text-unipaz-primary shadow-card transition-colors hover:bg-unipaz-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary md:h-12 md:w-12"
+      className="z-[60] flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-unipaz-line bg-white text-unipaz-primary shadow-card transition-colors hover:bg-unipaz-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary"
     >
       <Icono className="h-6 w-6" />
     </button>

@@ -1,7 +1,9 @@
-/** Ítem de la lista de publicaciones: portada ilustrativa + metadatos. El PDF se abre desde la ficha. */
-import { EscuelaIcon, FileIcon } from "@/components/Icons";
-import { capitalizar, colorEscuela, palabrasClave } from "@/lib/format";
+/** Ítem de la lista de publicaciones: portada UNIPAZ + metadatos. El PDF se abre desde la ficha. */
+import { FileIcon } from "@/components/Icons";
+import { capitalizar, palabrasClave } from "@/lib/format";
 import type { TrabajoResumen } from "@/lib/types";
+
+import { PortadaUnipaz } from "./PortadaUnipaz";
 
 const MAX_PALABRAS = 5;
 
@@ -10,11 +12,11 @@ export function TrabajoItem({ trabajo, onAbrir }: { trabajo: TrabajoResumen; onA
 
   return (
     <article className="flex gap-5 border-b border-unipaz-line py-6 last:border-b-0">
-      <Portada trabajo={trabajo} onClick={onAbrir} />
+      <Portada onClick={onAbrir} />
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded bg-unipaz-accent px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+          <span className="rounded bg-unipaz-primary px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
             {trabajo.nivel ? capitalizar(trabajo.nivel) : "Trabajo de grado"}
           </span>
           {trabajo.programa && (
@@ -37,7 +39,7 @@ export function TrabajoItem({ trabajo, onAbrir }: { trabajo: TrabajoResumen; onA
           <button
             type="button"
             onClick={onAbrir}
-            className="text-left hover:underline focus:outline-none focus-visible:underline"
+            className="text-left [overflow-wrap:anywhere] hover:underline focus:outline-none focus-visible:underline"
           >
             {trabajo.titulo ?? "(Sin título)"}
           </button>
@@ -50,7 +52,7 @@ export function TrabajoItem({ trabajo, onAbrir }: { trabajo: TrabajoResumen; onA
         </p>
 
         {trabajo.resumen && (
-          <p className="mt-3 text-sm leading-relaxed text-gray-700">
+          <p className="mt-3 text-sm leading-relaxed text-gray-700 [overflow-wrap:anywhere]">
             {trabajo.resumen}
             {trabajo.resumen_truncado && "…"}
           </p>
@@ -59,7 +61,7 @@ export function TrabajoItem({ trabajo, onAbrir }: { trabajo: TrabajoResumen; onA
         {palabras.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Palabras clave">
             {palabras.slice(0, MAX_PALABRAS).map((p) => (
-              <li key={p} className="rounded-full border border-unipaz-accent/30 bg-unipaz-accent/5 px-2.5 py-0.5 text-xs font-semibold text-unipaz-accentDark">
+              <li key={p} className="max-w-full rounded-full border border-unipaz-primary/20 bg-unipaz-primary/5 px-2.5 py-0.5 text-xs font-semibold text-unipaz-primary [overflow-wrap:anywhere]">
                 {p}
               </li>
             ))}
@@ -73,26 +75,17 @@ export function TrabajoItem({ trabajo, onAbrir }: { trabajo: TrabajoResumen; onA
   );
 }
 
-/** Portada generada con el color e ícono de la escuela. */
-function Portada({ trabajo, onClick }: { trabajo: TrabajoResumen; onClick: () => void }) {
-  const c = colorEscuela(trabajo.escuela);
+/** Portada UNIPAZ (la misma del carrusel); clic abre la ficha. */
+function Portada({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
       tabIndex={-1}
       aria-hidden
-      className={`relative hidden h-40 w-28 shrink-0 flex-col justify-between overflow-hidden rounded-md p-3 text-left text-white shadow-card transition-transform hover:-translate-y-0.5 sm:flex ${c.bg}`}
+      className="hidden aspect-[3/4.15] w-24 shrink-0 self-start rounded-md shadow-card transition-transform hover:-translate-y-0.5 hover:shadow-cardHover sm:block"
     >
-      <span className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/10" />
-      <EscuelaIcon escuela={trabajo.escuela} className="relative h-8 w-8 opacity-90" />
-      <span className="relative">
-        <span className="block text-[10px] font-semibold uppercase leading-tight opacity-80">
-          Trabajo de grado
-        </span>
-        <span className="block text-xl font-extrabold">{trabajo.anio ?? "s. f."}</span>
-      </span>
-      <span className="absolute bottom-0 left-0 h-1 w-full bg-white/30" />
+      <PortadaUnipaz />
     </button>
   );
 }
