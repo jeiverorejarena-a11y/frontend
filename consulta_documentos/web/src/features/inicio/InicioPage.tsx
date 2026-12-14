@@ -10,7 +10,7 @@ import { Paginacion } from "@/features/trabajos/Paginacion";
 import { TrabajoItem } from "@/features/trabajos/TrabajoItem";
 
 import { FotoPortada, Hero } from "./Hero";
-import { Populares } from "./Populares";
+import { MasVistas } from "./MasVistas";
 
 const PAGE_SIZE = 10;
 
@@ -67,7 +67,7 @@ export function InicioPage({ busqueda, filtros, stats, metricas, onBuscar, onAbr
         onBuscar={(q) => onBuscar({ ...busqueda, q, page: 1 })}
       />
 
-      {!filtrando && <Populares metricas={metricas} onAbrir={onAbrir} />}
+      {!filtrando && <MasVistas metricas={metricas} onAbrir={onAbrir} />}
 
       <section
         id="explorar"
