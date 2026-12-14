@@ -1,4 +1,4 @@
-/** Portada: hero + escuelas + filtros + "Últimas publicaciones" / resultados. */
+/** Portada: foto + bloque de búsqueda y cifras + lo más visto + filtros y resultados. */
 import { useEffect, useRef } from "react";
 
 import { Estado } from "@/components/Estado";
@@ -9,8 +9,7 @@ import { FiltrosBar } from "@/features/trabajos/FiltrosBar";
 import { Paginacion } from "@/features/trabajos/Paginacion";
 import { TrabajoItem } from "@/features/trabajos/TrabajoItem";
 
-import { EscuelaCards } from "./EscuelaCards";
-import { Hero } from "./Hero";
+import { FotoPortada, Hero } from "./Hero";
 import { Populares } from "./Populares";
 
 const PAGE_SIZE = 10;
@@ -60,18 +59,17 @@ export function InicioPage({ busqueda, filtros, stats, metricas, onBuscar, onAbr
 
   return (
     <>
+      <FotoPortada />
       <Hero q={busqueda.q} stats={stats} onBuscar={(q) => onBuscar({ ...busqueda, q, page: 1 })} />
-
-      <EscuelaCards
-        escuelas={filtros?.escuelas}
-        escuela={busqueda.escuela}
-        programa={busqueda.programa}
-        onSeleccionar={(escuela, programa = "") => onBuscar({ ...busqueda, escuela, programa, page: 1 })}
-      />
 
       {!filtrando && <Populares metricas={metricas} onAbrir={onAbrir} />}
 
-      <section ref={listaRef} aria-labelledby="lista-title" className="mx-auto max-w-6xl scroll-mt-4 px-4 pt-12">
+      <section
+        id="explorar"
+        ref={listaRef}
+        aria-labelledby="lista-title"
+        className="mx-auto max-w-6xl scroll-mt-4 px-4 pt-12"
+      >
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b-2 border-unipaz-line pb-3">
           <h2 id="lista-title" className="text-2xl font-bold text-unipaz-primary">
             {filtrando ? "Resultados de la búsqueda" : "Últimas publicaciones"}

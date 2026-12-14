@@ -21,10 +21,11 @@ export function App() {
   // Una visita por sesión para "usuarios mensuales" (ID anónimo, sin datos personales).
   useEffect(registrarVisita, []);
 
+  /** "Escuelas y programas" del menú: lleva a los filtros de la lista de trabajos. */
   function irEscuelas() {
     if (ruta.vista !== "inicio") irInicio();
     requestAnimationFrame(() =>
-      document.getElementById("escuelas")?.scrollIntoView({ behavior: "smooth" }),
+      document.getElementById("explorar")?.scrollIntoView({ behavior: "smooth" }),
     );
   }
 

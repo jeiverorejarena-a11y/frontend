@@ -1,9 +1,27 @@
-/** Banner principal: texto institucional, buscador y cifras del repositorio. */
+/**
+ * Portada, parte superior:
+ *   - FotoPortada: la foto del campus sola (sin velo ni textos encima).
+ *   - Hero: debajo de la foto, bloque azul y blanco con el título, la
+ *     descripción, el buscador y las cifras del repositorio.
+ */
 import { useEffect, useState, type FormEvent } from "react";
 
 import { SearchIcon } from "@/components/Icons";
 import { numero } from "@/lib/format";
 import type { Estadisticas } from "@/lib/types";
+
+/** Foto del campus a todo el ancho (web/public/hero.jpg, 964 × 318 px). */
+export function FotoPortada() {
+  return (
+    <img
+      src="/hero.jpg"
+      alt="Campus del Instituto Universitario de la Paz - UNIPAZ"
+      width={964}
+      height={318}
+      className="block h-auto max-h-[480px] w-full object-cover object-center"
+    />
+  );
+}
 
 interface Props {
   q: string;
@@ -32,22 +50,9 @@ export function Hero({ q, stats, onBuscar }: Props) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative overflow-hidden bg-unipaz-dark px-4 py-14 text-white md:py-20"
+      className="bg-gradient-to-b from-unipaz-primary to-unipaz-dark px-4 py-12 text-white md:py-16"
     >
-      {/* Foto del campus (Biblioteca UNIPAZ): web/public/hero.jpg */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-cover"
-        style={{ backgroundImage: "url('/hero.jpg')", backgroundPosition: "center 40%" }}
-      />
-      {/* Velo azul institucional para que el texto sea legible sobre la foto. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-b from-unipaz-primary/75 via-unipaz-dark/80 to-unipaz-dark/90"
-      />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-unipaz-accent via-unipaz-primary to-unipaz-orange" />
-
-      <div className="relative mx-auto max-w-4xl text-center [text-shadow:0_1px_3px_rgba(0,0,0,0.45)]">
+      <div className="mx-auto max-w-4xl text-center">
         <h1 id="hero-title" className="text-3xl font-extrabold tracking-tight md:text-4xl">
           Repositorio Digital CDI UNIPAZ
         </h1>
@@ -75,7 +80,7 @@ export function Hero({ q, stats, onBuscar }: Props) {
           />
           <button
             type="submit"
-            className="flex items-center gap-2 bg-unipaz-accent px-6 font-bold transition-colors hover:bg-unipaz-accentDark focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white md:px-8"
+            className="flex items-center gap-2 bg-unipaz-intense px-6 font-bold transition-colors hover:bg-unipaz-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white md:px-8"
           >
             <SearchIcon className="h-5 w-5" />
             <span className="hidden sm:inline">Buscar</span>
