@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 
 import { Estado } from "@/components/Estado";
 import { capitalizar, numero } from "@/lib/format";
-import type { Busqueda, Estadisticas, Filtros, Metricas, Pagina, TrabajoResumen } from "@/lib/types";
+import type { Busqueda, Filtros, Pagina, Portada, TrabajoResumen } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
 import { FiltrosBar } from "@/features/trabajos/FiltrosBar";
 import { Paginacion } from "@/features/trabajos/Paginacion";
@@ -17,13 +17,12 @@ const PAGE_SIZE = 10;
 interface Props {
   busqueda: Busqueda;
   filtros?: Filtros;
-  stats?: Estadisticas;
-  metricas?: Metricas;
+  portada?: Portada;
   onBuscar: (b: Busqueda) => void;
   onAbrir: (id: number) => void;
 }
 
-export function InicioPage({ busqueda, filtros, stats, metricas, onBuscar, onAbrir }: Props) {
+export function InicioPage({ busqueda, filtros, portada, onBuscar, onAbrir }: Props) {
   const resultados = useApi<Pagina<TrabajoResumen>>("trabajos", {
     q: busqueda.q,
     escuela: busqueda.escuela,
@@ -62,12 +61,11 @@ export function InicioPage({ busqueda, filtros, stats, metricas, onBuscar, onAbr
       <FotoPortada />
       <Hero
         q={busqueda.q}
-        stats={stats}
-        metricas={metricas}
+        portada={portada}
         onBuscar={(q) => onBuscar({ ...busqueda, q, page: 1 })}
       />
 
-      {!filtrando && <MasVistas metricas={metricas} onAbrir={onAbrir} />}
+      {!filtrando && <MasVistas trabajos={portada?.mas_vistos} onAbrir={onAbrir} />}
 
       <section
         id="explorar"

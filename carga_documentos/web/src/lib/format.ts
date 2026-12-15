@@ -9,16 +9,26 @@ const ROMANOS = /^(i|ii|iii|iv|v|vi|vii|viii|ix|x)$/i;
 /** "ESCUELA DE INGENIERÍAS" -> "Escuela de Ingenierías". */
 export function capitalizar(texto: string | null | undefined): string {
   if (!texto) return "";
-  return texto
+  return limpiarTitulo(texto)
     .toLocaleLowerCase("es-CO")
     .split(/(\s+)/)
     .map((w, i) => {
       if (/^\s+$/.test(w) || w === "") return w;
-      if (ROMANOS.test(w)) return w.toUpperCase();
+      if (ROMANOS.test(w.replace(/[^\p{L}]/gu, ""))) return w.toUpperCase();
       if (i > 0 && MENORES.has(w)) return w;
-      return w.charAt(0).toLocaleUpperCase("es-CO") + w.slice(1);
+      // Primera letra, aunque la palabra empiece con signos: "(biocitricos)" -> "(Biocitricos)".
+      return w.replace(/\p{L}/u, (c) => c.toLocaleUpperCase("es-CO"));
     })
     .join("");
+}
+
+/**
+ * Limpia artefactos de la importación desde Excel: " / " entre palabras (saltos
+ * de línea de la celda) y espacios repetidos. "DISTRITO DE / BARRANCABERMEJA" ->
+ * "DISTRITO DE BARRANCABERMEJA". No toca "/" pegadas a palabras ("Ingeniería/Calidad").
+ */
+export function limpiarTitulo(texto: string): string {
+  return texto.replace(/\s+\/\s+/g, " ").replace(/\s{2,}/g, " ").trim();
 }
 
 /** Lista de palabras clave a partir del texto separado por comas/punto y coma. */
@@ -29,6 +39,19 @@ export function palabrasClave(texto: string | null | undefined): string[] {
 
 export function numero(n: number | null | undefined): string {
   return n === null || n === undefined ? "—" : n.toLocaleString("es-CO");
+}
+
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const MESES_LARGOS = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+
+/** "2026-12" -> "dic 2026" (corto) o "diciembre de 2026" (largo). */
+export function nombreMes(yyyymm: string, largo = false): string {
+  const [y, m] = yyyymm.split("-").map(Number);
+  if (!y || !m) return yyyymm;
+  return largo ? `${MESES_LARGOS[m - 1]} de ${y}` : `${MESES[m - 1]} ${y}`;
 }
 
 /** Color institucional por escuela (consistente en tarjetas, portadas y gráficas). */

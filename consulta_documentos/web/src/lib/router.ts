@@ -2,15 +2,15 @@
  * Router mínimo basado en la URL (history API), sin dependencias.
  *   /               inicio + búsqueda (criterios en ?q=&escuela=&programa=&anio=&nivel=&page=)
  *   /trabajo/123    página del trabajo 123 (enlace permanente y compartible)
- *   /estadisticas   panel de estadísticas
  * Compatibilidad: /?trabajo=123 (enlaces anteriores) se redirige a /trabajo/123.
+ * /estadisticas ya no es pública (está en la web de carga): se redirige a /.
  * CloudFront devuelve index.html para cualquier ruta (SPA routing).
  */
 import { useEffect, useState } from "react";
 
 import { BUSQUEDA_VACIA, type Busqueda } from "./types";
 
-export type Vista = "inicio" | "estadisticas" | "trabajo";
+export type Vista = "inicio" | "trabajo";
 
 export interface Ruta {
   vista: Vista;
@@ -47,16 +47,11 @@ function leer(): Ruta {
   const id = m ? Number.parseInt(m[1], 10) : Number.isFinite(legado) && legado > 0 ? legado : null;
   if (id) return { vista: "trabajo", busqueda: BUSQUEDA_VACIA, trabajoId: id };
 
-  return {
-    vista: url.pathname.replace(/\/$/, "") === "/estadisticas" ? "estadisticas" : "inicio",
-    busqueda,
-    trabajoId: null,
-  };
+  return { vista: "inicio", busqueda, trabajoId: null };
 }
 
 function construir(ruta: Ruta): string {
   if (ruta.vista === "trabajo" && ruta.trabajoId) return `/trabajo/${ruta.trabajoId}`;
-  if (ruta.vista === "estadisticas") return "/estadisticas";
   const params = new URLSearchParams();
   const b = ruta.busqueda;
   (["q", "escuela", "programa", "anio", "nivel"] as const).forEach((k) => {
@@ -86,9 +81,12 @@ export function useRuta() {
   useEffect(() => {
     // Enlaces anteriores (/?trabajo=123): se reemplazan por /trabajo/123 sin
     // crear una entrada nueva en el historial.
+    // Lo mismo con cualquier otra ruta desconocida (p. ej. /estadisticas, que ya
+    // no es pública): se muestra la portada con su dirección real.
     const actual = leer();
-    if (actual.vista === "trabajo" && !RUTA_TRABAJO.test(window.location.pathname)) {
-      window.history.replaceState(window.history.state, "", construir(actual));
+    const esperada = construir(actual);
+    if (window.location.pathname !== esperada.split("?")[0]) {
+      window.history.replaceState(window.history.state, "", esperada);
     }
     const onPop = () => setRuta(leer());
     window.addEventListener("popstate", onPop);
@@ -99,8 +97,6 @@ export function useRuta() {
     ruta,
     irInicio: (busqueda: Partial<Busqueda> = {}) =>
       escribir({ vista: "inicio", busqueda: { ...BUSQUEDA_VACIA, ...busqueda }, trabajoId: null }),
-    irEstadisticas: () =>
-      escribir({ vista: "estadisticas", busqueda: BUSQUEDA_VACIA, trabajoId: null }),
     buscar: (busqueda: Busqueda) => escribir({ vista: "inicio", busqueda, trabajoId: null }),
     abrirTrabajo: (id: number) => escribir({ vista: "trabajo", busqueda: BUSQUEDA_VACIA, trabajoId: id }),
   };

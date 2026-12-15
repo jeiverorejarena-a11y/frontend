@@ -2,17 +2,16 @@
 import { env } from "@/config/env";
 import type { Vista } from "@/lib/router";
 
-import { ChartIcon, SearchIcon, UploadIcon } from "./Icons";
+import { SearchIcon, UploadIcon } from "./Icons";
 import { Logo } from "./Logo";
 
 interface Props {
   vista: Vista;
   onInicio: () => void;
   onEscuelas: () => void;
-  onEstadisticas: () => void;
 }
 
-export function Header({ vista, onInicio, onEscuelas, onEstadisticas }: Props) {
+export function Header({ vista, onInicio, onEscuelas }: Props) {
   const link =
     "flex items-center gap-2 px-4 py-4 text-sm font-semibold transition-colors hover:bg-white/10 focus:outline-none focus-visible:bg-white/15";
   const activo = "border-b-[3px] border-white";
@@ -65,15 +64,6 @@ export function Header({ vista, onInicio, onEscuelas, onEstadisticas }: Props) {
             <li>
               <button type="button" onClick={onEscuelas} className={link}>
                 Escuelas y programas
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
-                onClick={onEstadisticas}
-                className={`${link} ${vista === "estadisticas" ? activo : ""}`}
-              >
-                <ChartIcon className="h-4 w-4" /> Estadísticas
               </button>
             </li>
           </ul>

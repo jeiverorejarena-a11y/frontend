@@ -8,7 +8,7 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import { SearchIcon } from "@/components/Icons";
 import { numero } from "@/lib/format";
-import type { Estadisticas, Metricas } from "@/lib/types";
+import type { Portada } from "@/lib/types";
 
 /** Foto del campus a todo el ancho (web/public/hero.jpg, 964 × 318 px). */
 export function FotoPortada() {
@@ -25,12 +25,11 @@ export function FotoPortada() {
 
 interface Props {
   q: string;
-  stats?: Estadisticas;
-  metricas?: Metricas;
+  portada?: Portada;
   onBuscar: (q: string) => void;
 }
 
-export function Hero({ q, stats, metricas, onBuscar }: Props) {
+export function Hero({ q, portada, onBuscar }: Props) {
   const [texto, setTexto] = useState(q);
   useEffect(() => setTexto(q), [q]);
 
@@ -40,9 +39,9 @@ export function Hero({ q, stats, metricas, onBuscar }: Props) {
   }
 
   const cifras = [
-    { valor: numero(stats?.total), label: "Documentos totales" },
-    { valor: numero(metricas?.totales.vistas), label: "Vistas totales" },
-    { valor: numero(metricas?.totales.descargas), label: "Descargas totales" },
+    { valor: numero(portada?.total_documentos), label: "Documentos totales" },
+    { valor: numero(portada?.totales.vistas), label: "Vistas totales" },
+    { valor: numero(portada?.totales.descargas), label: "Descargas totales" },
   ];
 
   return (

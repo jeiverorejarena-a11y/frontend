@@ -27,7 +27,14 @@ import {
 interface AuthUser {
   username: string;
   email?: string;
+  /**
+   * Pertenece al grupo "administradores" de Cognito (claim `cognito:groups`).
+   * Solo decide si se muestra la pestaña; la API vuelve a verificarlo.
+   */
+  esAdmin: boolean;
 }
+
+export const GRUPO_ADMIN = "administradores";
 
 interface AuthState {
   loading: boolean;
@@ -84,8 +91,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const current = await getCurrentUser();
       const session = await fetchAuthSession();
-      const email = session.tokens?.idToken?.payload?.email as string | undefined;
-      setUser({ username: current.username, email });
+      const payload = session.tokens?.idToken?.payload;
+      const email = payload?.email as string | undefined;
+      const grupos = payload?.["cognito:groups"];
+      const esAdmin = Array.isArray(grupos) && grupos.includes(GRUPO_ADMIN);
+      setUser({ username: current.username, email, esAdmin });
     } catch {
       setUser(null);
     } finally {

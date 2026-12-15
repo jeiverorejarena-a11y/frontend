@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { ChevronLeft, ChevronRight, EyeIcon, PauseIcon, PlayIcon } from "@/components/Icons";
 import { capitalizar, numero } from "@/lib/format";
-import type { Metricas } from "@/lib/types";
+import type { TrabajoPopular } from "@/lib/types";
 import { PortadaUnipaz } from "@/features/trabajos/PortadaUnipaz";
 
 const CANTIDAD = 5;
@@ -40,8 +40,14 @@ function useMovimientoReducido(): boolean {
   return reducido;
 }
 
-export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir: (id: number) => void }) {
-  const trabajos = (metricas?.mas_consultados.total ?? []).slice(0, CANTIDAD);
+export function MasVistas({
+  trabajos: lista,
+  onAbrir,
+}: {
+  trabajos?: TrabajoPopular[];
+  onAbrir: (id: number) => void;
+}) {
+  const trabajos = (lista ?? []).slice(0, CANTIDAD);
   const n = trabajos.length;
   const [activo, setActivo] = useState(0);
   /** Pausa temporal: mouse encima o foco dentro del carrusel. */

@@ -1,22 +1,24 @@
-/** App consulta_documentos: UI PÚBLICA del repositorio (sin login). */
+/**
+ * App consulta_documentos: UI PÚBLICA del repositorio (sin login).
+ * Las estadísticas detalladas son privadas: están en la web de carga, solo
+ * para el grupo de administradores.
+ */
 import { useEffect } from "react";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { EstadisticasPage } from "@/features/estadisticas/EstadisticasPage";
 import { InicioPage } from "@/features/inicio/InicioPage";
 import { TrabajoPage } from "@/features/trabajo/TrabajoPage";
 import { useRuta } from "@/lib/router";
-import type { Estadisticas, Filtros, Metricas } from "@/lib/types";
+import type { Filtros, Portada } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
 import { registrarVisita } from "@/lib/visitante";
 
 export function App() {
-  const { ruta, irInicio, irEstadisticas, buscar, abrirTrabajo } = useRuta();
+  const { ruta, irInicio, buscar, abrirTrabajo } = useRuta();
   // Se cargan una vez y se comparten entre vistas (la API las cachea 2-5 min).
   const filtros = useApi<Filtros>("filtros");
-  const stats = useApi<Estadisticas>("estadisticas");
-  const metricas = useApi<Metricas>("metricas");
+  const portada = useApi<Portada>("portada");
 
   // Una visita por sesión para "usuarios mensuales" (ID anónimo, sin datos personales).
   useEffect(registrarVisita, []);
@@ -37,17 +39,9 @@ export function App() {
       >
         Saltar al contenido
       </a>
-      <Header
-        vista={ruta.vista}
-        onInicio={() => irInicio()}
-        onEscuelas={irEscuelas}
-        onEstadisticas={irEstadisticas}
-      />
+      <Header vista={ruta.vista} onInicio={() => irInicio()} onEscuelas={irEscuelas} />
 
       <main id="contenido" className="flex-1">
-        {ruta.vista === "estadisticas" && (
-          <EstadisticasPage state={stats} metricas={metricas.data} onFiltrar={(b) => irInicio(b)} />
-        )}
         {ruta.vista === "trabajo" && ruta.trabajoId && (
           <TrabajoPage key={ruta.trabajoId} id={ruta.trabajoId} onIrInicio={irInicio} onAbrir={abrirTrabajo} />
         )}
@@ -55,8 +49,7 @@ export function App() {
           <InicioPage
             busqueda={ruta.busqueda}
             filtros={filtros.data}
-            stats={stats.data}
-            metricas={metricas.data}
+            portada={portada.data}
             onBuscar={buscar}
             onAbrir={abrirTrabajo}
           />

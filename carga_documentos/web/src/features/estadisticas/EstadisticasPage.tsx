@@ -1,10 +1,10 @@
 /**
- * Panel de estadísticas del repositorio. Gráficas en SVG/CSS (sin librerías).
- * Cada barra es un enlace a la búsqueda filtrada correspondiente.
+ * Panel de estadísticas del repositorio (PRIVADO: solo grupo administradores).
+ * Gráficas en SVG/CSS (sin librerías). Cada barra abre en la web pública la
+ * búsqueda filtrada correspondiente.
  */
 import { useMemo, useState, type ReactNode } from "react";
 
-import { Estado } from "@/components/Estado";
 import {
   CalendarIcon,
   CapIcon,
@@ -17,17 +17,17 @@ import {
 } from "@/components/Icons";
 import { capitalizar, colorEscuela, nombreMes, numero } from "@/lib/format";
 import type { Busqueda, Estadisticas, Metricas } from "@/lib/types";
-import type { ApiState } from "@/lib/useApi";
 
 interface Props {
-  state: ApiState<Estadisticas> & { reload: () => void };
+  datos?: Estadisticas;
   metricas?: Metricas;
+  /** Mensaje mientras carga o si falló (con botón Reintentar). */
+  estado?: { cargando: boolean; iniciando: boolean; error: string | null; onReintentar: () => void };
   onFiltrar: (b: Partial<Busqueda>) => void;
 }
 
-export function EstadisticasPage({ state, metricas, onFiltrar }: Props) {
-  // Mantiene los datos previos si una recarga falla.
-  const s = state.data;
+export function EstadisticasPage({ datos, metricas, estado, onFiltrar }: Props) {
+  const s = datos;
 
   return (
     <div>
@@ -45,9 +45,23 @@ export function EstadisticasPage({ state, metricas, onFiltrar }: Props) {
       </section>
 
       <div className="mx-auto max-w-6xl px-4">
-        {!s && (
+        {!s && estado && (
           <div className="pt-10">
-            <Estado state={state} mensaje="Calculando estadísticas..." onReintentar={state.reload} />
+            {estado.error ? (
+              <div role="alert" className="rounded-lg border border-status-error/30 bg-status-error/5 p-4 text-center text-sm text-status-error">
+                <p>{estado.error}</p>
+                <button type="button" onClick={estado.onReintentar} className="btn-outline mt-3 py-1.5 text-sm">
+                  Reintentar
+                </button>
+              </div>
+            ) : (
+              <p role="status" className="flex items-center justify-center gap-3 py-10 text-unipaz-muted">
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-unipaz-primary border-t-transparent" />
+                {estado.iniciando
+                  ? "Iniciando el repositorio, esto toma unos segundos la primera vez..."
+                  : "Calculando estadísticas..."}
+              </p>
+            )}
           </div>
         )}
         {s && <Contenido s={s} onFiltrar={onFiltrar} />}

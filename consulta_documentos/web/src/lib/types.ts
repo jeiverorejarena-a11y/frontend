@@ -45,22 +45,13 @@ export interface TrabajoPopular {
   total: number;
 }
 
-export interface MesMetricas {
-  mes: string; // YYYY-MM
-  usuarios: number;
-  visitas: number;
-  vistas: number;
-  descargas: number;
-}
-
-export interface Metricas {
-  mes: string;
-  actual: MesMetricas;
-  serie: MesMetricas[]; // últimos 12 meses, del más antiguo al actual
+/** Datos públicos de la portada (GET /portada). Las estadísticas detalladas son privadas. */
+export interface Portada {
+  total_documentos: number;
   /** Acumulado desde que empezó la medición (diciembre de 2026). */
   totales: { vistas: number; descargas: number };
-  mas_consultados: { mes: TrabajoPopular[]; total: TrabajoPopular[] };
-  mas_descargados: { mes: TrabajoPopular[]; total: TrabajoPopular[] };
+  /** Las 5 publicaciones más vistas (histórico). */
+  mas_vistos: TrabajoPopular[];
 }
 
 export interface Pagina<T> {
@@ -84,19 +75,6 @@ export interface Filtros {
   escuelas: EscuelaFiltro[];
   anios: number[];
   niveles: Conteo[];
-}
-
-export interface Estadisticas {
-  total: number;
-  programas: number;
-  escuelas: number;
-  anio_min: number | null;
-  anio_max: number | null;
-  ultimos_30_dias: number;
-  por_escuela: Conteo[];
-  por_nivel: Conteo[];
-  por_anio: { nombre: number; total: number }[];
-  por_programa: (Conteo & { escuela: string })[];
 }
 
 /** Criterios de búsqueda (reflejados en la URL). */

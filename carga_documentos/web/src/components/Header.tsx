@@ -5,7 +5,7 @@ import { env } from "@/config/env";
 import { UserIcon } from "./Icons";
 import { Logo } from "./Logo";
 
-export type Pestana = "nuevo" | "recientes";
+export type Pestana = "nuevo" | "recientes" | "estadisticas";
 
 export function Header({ pestana, onPestana }: { pestana: Pestana; onPestana: (p: Pestana) => void }) {
   const { user, signOut } = useAuth();
@@ -54,6 +54,17 @@ export function Header({ pestana, onPestana }: { pestana: Pestana; onPestana: (p
             >
               Cargados recientemente
             </button>
+            {user?.esAdmin && (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={pestana === "estadisticas"}
+                onClick={() => onPestana("estadisticas")}
+                className={`${tab} ${pestana === "estadisticas" ? activo : ""}`}
+              >
+                Estadísticas
+              </button>
+            )}
           </div>
           <div className="flex items-center gap-3 py-2 pr-2 text-sm">
             <span className="hidden items-center gap-2 text-white/85 sm:flex">
