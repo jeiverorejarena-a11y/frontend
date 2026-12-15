@@ -9,16 +9,26 @@ const ROMANOS = /^(i|ii|iii|iv|v|vi|vii|viii|ix|x)$/i;
 /** "ESCUELA DE INGENIERÍAS" -> "Escuela de Ingenierías". */
 export function capitalizar(texto: string | null | undefined): string {
   if (!texto) return "";
-  return texto
+  return limpiarTitulo(texto)
     .toLocaleLowerCase("es-CO")
     .split(/(\s+)/)
     .map((w, i) => {
       if (/^\s+$/.test(w) || w === "") return w;
-      if (ROMANOS.test(w)) return w.toUpperCase();
+      if (ROMANOS.test(w.replace(/[^\p{L}]/gu, ""))) return w.toUpperCase();
       if (i > 0 && MENORES.has(w)) return w;
-      return w.charAt(0).toLocaleUpperCase("es-CO") + w.slice(1);
+      // Primera letra, aunque la palabra empiece con signos: "(biocitricos)" -> "(Biocitricos)".
+      return w.replace(/\p{L}/u, (c) => c.toLocaleUpperCase("es-CO"));
     })
     .join("");
+}
+
+/**
+ * Limpia artefactos de la importación desde Excel: " / " entre palabras (saltos
+ * de línea de la celda) y espacios repetidos. "DISTRITO DE / BARRANCABERMEJA" ->
+ * "DISTRITO DE BARRANCABERMEJA". No toca "/" pegadas a palabras ("Ingeniería/Calidad").
+ */
+export function limpiarTitulo(texto: string): string {
+  return texto.replace(/\s+\/\s+/g, " ").replace(/\s{2,}/g, " ").trim();
 }
 
 /** Lista de palabras clave a partir del texto separado por comas/punto y coma. */

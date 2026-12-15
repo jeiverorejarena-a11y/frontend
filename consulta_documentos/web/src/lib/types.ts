@@ -24,6 +24,16 @@ export interface Trabajo extends Omit<TrabajoResumen, "resumen_truncado" | "tien
   metricas?: { vistas: number; descargas: number };
 }
 
+/** Trabajo relacionado (palabras clave en común) en la página del trabajo. */
+export interface TrabajoRelacionado {
+  id: number;
+  titulo: string | null;
+  autor: string | null;
+  anio: number | null;
+  escuela: string | null;
+  programa: string | null;
+}
+
 /** Trabajo en un ranking de "más consultados/descargados". */
 export interface TrabajoPopular {
   id: number;

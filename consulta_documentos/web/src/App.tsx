@@ -1,18 +1,18 @@
-/** App consulta_documentos: UI PÚBLICA del repositorio (sin login, sin PDF). */
+/** App consulta_documentos: UI PÚBLICA del repositorio (sin login). */
+import { useEffect } from "react";
+
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { EstadisticasPage } from "@/features/estadisticas/EstadisticasPage";
 import { InicioPage } from "@/features/inicio/InicioPage";
-import { FichaModal } from "@/features/trabajos/FichaModal";
-import { useEffect } from "react";
-
+import { TrabajoPage } from "@/features/trabajo/TrabajoPage";
 import { useRuta } from "@/lib/router";
 import type { Estadisticas, Filtros, Metricas } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
 import { registrarVisita } from "@/lib/visitante";
 
 export function App() {
-  const { ruta, irInicio, irEstadisticas, buscar, abrirTrabajo, cerrarTrabajo } = useRuta();
+  const { ruta, irInicio, irEstadisticas, buscar, abrirTrabajo } = useRuta();
   // Se cargan una vez y se comparten entre vistas (la API las cachea 2-5 min).
   const filtros = useApi<Filtros>("filtros");
   const stats = useApi<Estadisticas>("estadisticas");
@@ -45,9 +45,13 @@ export function App() {
       />
 
       <main id="contenido" className="flex-1">
-        {ruta.vista === "estadisticas" ? (
+        {ruta.vista === "estadisticas" && (
           <EstadisticasPage state={stats} metricas={metricas.data} onFiltrar={(b) => irInicio(b)} />
-        ) : (
+        )}
+        {ruta.vista === "trabajo" && ruta.trabajoId && (
+          <TrabajoPage key={ruta.trabajoId} id={ruta.trabajoId} onIrInicio={irInicio} onAbrir={abrirTrabajo} />
+        )}
+        {ruta.vista === "inicio" && (
           <InicioPage
             busqueda={ruta.busqueda}
             filtros={filtros.data}
@@ -60,8 +64,6 @@ export function App() {
       </main>
 
       <Footer />
-
-      {ruta.trabajoId && <FichaModal id={ruta.trabajoId} onCerrar={cerrarTrabajo} />}
     </div>
   );
 }

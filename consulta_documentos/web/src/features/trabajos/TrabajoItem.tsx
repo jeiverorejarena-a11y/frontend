@@ -1,6 +1,6 @@
 /** Ítem de la lista de publicaciones: portada UNIPAZ + metadatos. El PDF se abre desde la ficha. */
 import { FileIcon } from "@/components/Icons";
-import { capitalizar, palabrasClave } from "@/lib/format";
+import { capitalizar, limpiarTitulo, palabrasClave } from "@/lib/format";
 import type { TrabajoResumen } from "@/lib/types";
 
 import { PortadaUnipaz } from "./PortadaUnipaz";
@@ -41,7 +41,7 @@ export function TrabajoItem({ trabajo, onAbrir }: { trabajo: TrabajoResumen; onA
             onClick={onAbrir}
             className="text-left [overflow-wrap:anywhere] hover:underline focus:outline-none focus-visible:underline"
           >
-            {trabajo.titulo ?? "(Sin título)"}
+            {trabajo.titulo ? limpiarTitulo(trabajo.titulo) : "(Sin título)"}
           </button>
         </h3>
 
