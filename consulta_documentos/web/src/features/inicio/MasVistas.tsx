@@ -72,7 +72,7 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
     <section
       aria-roledescription="carrusel"
       aria-labelledby="mas-vistas-title"
-      className="bg-gradient-to-b from-unipaz-light to-[#EEF0F8] px-4 pb-8 pt-10"
+      className="bg-gradient-to-b from-unipaz-light to-[#EEF0F8] px-4 pb-6 pt-7"
       onMouseEnter={() => setPausa(true)}
       onMouseLeave={() => setPausa(false)}
       onFocus={() => setPausa(true)}
@@ -80,16 +80,16 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPausa(false);
       }}
     >
-      <div className="mx-auto max-w-4xl">
-        <h2 id="mas-vistas-title" className="text-center text-2xl font-extrabold text-unipaz-primary md:text-3xl">
+      <div className="mx-auto max-w-3xl">
+        <h2 id="mas-vistas-title" className="text-center text-xl font-extrabold text-unipaz-primary md:text-2xl">
           Publicaciones más vistas
         </h2>
-        <p className="mt-2 text-center text-sm text-unipaz-muted">
+        <p className="mt-1 text-center text-xs text-unipaz-muted">
           Los {n} trabajos de grado más consultados del repositorio
         </p>
 
         <div
-          className="relative mt-6 flex items-center"
+          className="relative mt-3 flex items-center"
           tabIndex={0}
           aria-label="Usa las flechas izquierda y derecha para cambiar de publicación"
           onKeyDown={(e) => {
@@ -109,7 +109,7 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
           )}
 
           {/* Escenario 3D */}
-          <div className="relative h-[190px] flex-1 overflow-hidden [perspective:1000px] sm:h-[220px] md:h-[240px]">
+          <div className="relative h-[150px] flex-1 overflow-hidden [perspective:900px] sm:h-[165px] md:h-[175px]">
             {trabajos.map((t, i) => {
               // Distancia al centro en el rango [-2, 2] (circular).
               let d = (i - activo + n) % n;
@@ -127,8 +127,8 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
                   aria-hidden={!esCentro}
                   aria-label={esCentro ? `Ver la ficha de ${t.titulo ?? "este trabajo"}` : undefined}
                   onClick={() => (esCentro ? onAbrir(t.id) : ir(i))}
-                  className={`absolute left-1/2 top-1/2 aspect-[3/4.15] w-28 transition-[transform,opacity,box-shadow] duration-700 ease-[cubic-bezier(.22,.8,.28,1)] focus:outline-none focus-visible:ring-4 focus-visible:ring-unipaz-primary/40 motion-reduce:duration-300 sm:w-36 md:w-40 ${
-                    esCentro ? "shadow-[0_12px_28px_rgba(25,33,74,0.32)]" : "shadow-[0_8px_20px_rgba(25,33,74,0.2)]"
+                  className={`absolute left-1/2 top-1/2 aspect-[3/4.15] w-20 transition-[transform,opacity,box-shadow] duration-700 ease-[cubic-bezier(.22,.8,.28,1)] focus:outline-none focus-visible:ring-4 focus-visible:ring-unipaz-primary/40 motion-reduce:duration-300 sm:w-24 md:w-28 ${
+                    esCentro ? "shadow-[0_8px_20px_rgba(25,33,74,0.3)]" : "shadow-[0_5px_14px_rgba(25,33,74,0.18)]"
                   }`}
                   style={{
                     transform: `translate(-50%, -50%) translateX(${signo * p.x}%) scale(${p.escala}) rotateY(${giro}deg)`,
@@ -148,25 +148,25 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
         </div>
 
         {/* Datos del trabajo al frente */}
-        <div key={actual.id} className="animate-aparecer mx-auto mt-5 max-w-2xl text-center" aria-live={pausa ? "polite" : "off"}>
-          <h3 className="line-clamp-2 text-lg font-extrabold leading-snug text-unipaz-dark md:text-xl">
+        <div key={actual.id} className="animate-aparecer mx-auto mt-3 max-w-xl text-center" aria-live={pausa ? "polite" : "off"}>
+          <h3 className="line-clamp-2 text-base font-extrabold leading-snug text-unipaz-dark">
             {capitalizar(actual.titulo) || "Sin título"}
           </h3>
-          <p className="mt-2 text-sm text-unipaz-muted">
+          <p className="mt-1 line-clamp-1 text-xs text-unipaz-muted">
             {[capitalizar(actual.autor), capitalizar(actual.programa), actual.anio].filter(Boolean).join(" · ")}
           </p>
-          <p className="mt-2 flex items-center justify-center gap-2 text-sm font-bold text-unipaz-primary">
-            <EyeIcon className="h-5 w-5" />
+          <p className="mt-1 flex items-center justify-center gap-1.5 text-xs font-bold text-unipaz-primary">
+            <EyeIcon className="h-4 w-4" />
             {numero(actual.total)} {actual.total === 1 ? "vista" : "vistas"}
           </p>
-          <button type="button" onClick={() => onAbrir(actual.id)} className="btn-primary mt-4 bg-unipaz-primary py-2 text-sm hover:bg-unipaz-dark">
+          <button type="button" onClick={() => onAbrir(actual.id)} className="btn-primary mt-3 bg-unipaz-primary px-4 py-1.5 text-xs hover:bg-unipaz-dark">
             Ver documento
           </button>
         </div>
 
         {/* Indicadores + pausa del giro automático */}
         {n > 1 && (
-          <div className="mt-5 flex items-center justify-center gap-4">
+          <div className="mt-3 flex items-center justify-center gap-3">
             <div className="flex gap-2" role="tablist" aria-label="Elegir publicación">
               {trabajos.map((t, i) => (
                 <button
@@ -188,7 +188,7 @@ export function MasVistas({ metricas, onAbrir }: { metricas?: Metricas; onAbrir:
               aria-pressed={detenido}
               aria-label={detenido ? "Reanudar el giro automático" : "Pausar el giro automático"}
               title={detenido ? "Reanudar" : "Pausar"}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-unipaz-line bg-white text-unipaz-primary transition-colors hover:bg-unipaz-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-unipaz-line bg-white text-unipaz-primary transition-colors hover:bg-unipaz-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary"
             >
               {detenido ? <PlayIcon className="h-4 w-4" /> : <PauseIcon className="h-4 w-4" />}
             </button>
@@ -206,9 +206,9 @@ function Flecha({ lado, onClick }: { lado: "izq" | "der"; onClick: () => void })
       type="button"
       onClick={onClick}
       aria-label={lado === "izq" ? "Publicación anterior" : "Publicación siguiente"}
-      className="z-[60] flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-unipaz-line bg-white text-unipaz-primary shadow-card transition-colors hover:bg-unipaz-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary"
+      className="z-[60] flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-unipaz-line bg-white text-unipaz-primary shadow-card transition-colors hover:bg-unipaz-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-unipaz-primary"
     >
-      <Icono className="h-6 w-6" />
+      <Icono className="h-5 w-5" />
     </button>
   );
 }
